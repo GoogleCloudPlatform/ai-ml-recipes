@@ -52,12 +52,12 @@ Google Cloud products quickstarts:
 | [Apache Iceberg on BQ Quickstart](./notebooks/quickstart/iceberg/iceberg_quickstart.ipynb) | Quickstart | Iceberg | BigQuery, Apache Iceberg |
 | [Agent2Agent Quickstart](./notebooks/quickstart/agent2agent/a2a_quickstart.ipynb) | Quickstart | Agent2Agent | Gemini, Google ADK, A2A, Vertex AI |
 | [Google ADK Session management with Cloud SQL](./notebooks/quickstart/google_adk/adk_session_with_cloudsql.ipynb) | Quickstart | Google ADK | Gemini, Google ADK, Cloud SQL, SQLite |
+| [Getting started: interactive Serverless Spark notebook](./notebooks/spark-hub-code-samples/new-notebook/demo.ipynb) | Quickstart | Spark Hub Code Samples | PySpark, Spark Connect, Managed Service for Apache Spark (Serverless) |
 
 ## Public Datasets
-The notebooks read datasets from our public GCS bucket containing several publicly available datasets.
+The notebooks read public data from Google Cloud's **Borderless Lakehouse Public Datasets** (`lakehouse-public-data` and `biglake-public-nyc-taxi-iceberg`), **BigQuery Public Datasets** (`bigquery-public-data`), and Google-maintained multimodal samples in **[gs://cloud-samples-data](https://console.cloud.google.com/storage/browser/cloud-samples-data)**.
 
-In this [doc](./public_datasets/public_datasets.ipynb) you can see the list of available datasets, which are located in [gs://dataproc-metastore-public-binaries](https://console.cloud.google.com/storage/browser/dataproc-metastore-public-binaries).  
-The documentation above has details about the datasets, and links to their original pages, containing their LICENSES, etc.
+See the [Public Datasets guide](./public_datasets/public_datasets.ipynb) for the catalog overview, available namespaces and sample media paths, and working `DataprocSparkSession`, BigQuery, and BigFrames examples. For full Borderless Lakehouse catalog documentation, visit the [Borderless Lakehouse public datasets guide](https://docs.cloud.google.com/lakehouse/docs/public-datasets).
 
 ### Antigravity <img src="docs/images/google_data_cloud/antigravity-color.svg" height="24" style="vertical-align: middle;"/> Data Cloud extension
 

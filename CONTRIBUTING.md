@@ -1,9 +1,10 @@
 # How to Contribute
 
-We'd love to accept your patches and contributions to this project. There are
-just a few small guidelines you need to follow.
+We'd love to accept your patches and contributions to this project. Please follow
+the guidelines below so that the `main` branch stays healthy, reproducible, and
+easy to review.
 
-#### Contributor License Agreement
+## Contributor License Agreement
 
 Contributions to this project must be accompanied by a Contributor License
 Agreement (CLA). You (or your employer) retain the copyright to your
@@ -16,87 +17,129 @@ You generally only need to submit a CLA once, so if you've already submitted one
 (even if it was for a different project), you probably don't need to do it
 again.
 
-### Code Reviews
+## Trunk-Based Development Workflow
 
-All submissions, including submissions by project members, require review.   
-We use GitHub pull requests for this purpose.  
-Consult [GitHub Help](https://help.github.com/articles/about-pull-requests/) for more
+This repository follows **Trunk-Based Development (TBD)**:
+
+- **Single always-green trunk**: `main` is the only long-lived branch and must
+  always remain releasable and green. Do not create long-lived staging or
+  release branches.
+- **Short-lived feature branches**: Create a small, focused branch from `main`
+  named `<type>/<topic>` (for example, `feat/iceberg-forecast`,
+  `fix/bq-query-filter`, `docs/public-datasets`, or `ci/manifest-checks`).
+- **Rebase before review**: Keep your branch up to date by rebasing onto
+  `origin/main` before opening or updating a pull request:
+  ```bash
+  git fetch origin
+  git rebase origin/main
+  ```
+- **Conventional Commits**: Use [Conventional Commits](https://www.conventionalcommits.org/)
+  for both commit messages and pull request titles.
+- **Squash-merge and delete**: Once approved and all required checks pass,
+  pull requests are **squash-merged** into `main` and the short-lived branch is
+  deleted immediately after merge.
+
+## Code Reviews and CI
+
+All submissions, including submissions by project members, require review via
+GitHub pull requests. Consult
+[GitHub Help](https://help.github.com/articles/about-pull-requests/) for more
 information on using pull requests.
 
-### Contribution Workflow for New Notebooks
+- **Deterministic, read-only CI**: GitHub Actions runs deterministic validation
+  checks on every pull request targeting `main` and on pushes to `main` with
+  strictly read-only repository permissions (`permissions: contents: read`). CI
+  does **not** use external LLM API keys and does **not** push automated commits
+  back to your branch.
+- **Code review**: Human maintainers review every pull request, complemented by
+  the repository's default **Gemini Code Assist** PR review integration.
 
-We have an AI-powered workflow to help streamline the contribution process. You can either use the automated scripts locally or let the GitHub Actions workflow handle the heavy lifting for you.
+## Contributing a Notebook
 
-#### Step 1: Develop Your Notebook
+### Step 1: Develop and Verify Live Execution
 
--   Create your notebook using PySpark or BigQuery DataFrames.
--   Focus on the logic and the value of your recipe. You can follow the general structure of existing notebooks (Overview, Setup, EDA, Modeling, etc.), but don't worry if you forget to add the license header or platform links—the AI will handle it.
--   Place your finished notebook file in the appropriate `notebooks/<category>/<sub_category>/` folder. The folder structure is crucial as it helps the AI determine the correct metadata.
+- Place new notebooks under `notebooks/<category>/<sub_category>/` (keep
+  existing notebook paths unchanged when updating recipes so downstream links
+  and manifests stay valid).
+- Use Google-maintained public data sources:
+  - **Borderless Lakehouse Public Datasets** (`lakehouse-public-data` and
+    `biglake-public-nyc-taxi-iceberg`) via Apache Iceberg REST catalog
+  - **BigQuery Public Datasets** (`bigquery-public-data`)
+  - **Google Cloud Sample Data** (`gs://cloud-samples-data`) for multimodal
+    assets (PDFs, images, videos)
+- Include the standard **Apache-2.0 license header** as the first code cell and
+  clear Overview, Costs, and Setup sections.
+- Use placeholders such as `<YOUR_GCP_PROJECT>` and `<YOUR_TEMP_BUCKET>` for
+  user-supplied resources. Never commit personal or internal GCP project IDs,
+  credentials, API keys, or private console job links in notebook code or saved
+  cell outputs.
+- **Execute your notebook end-to-end** against a real Google Cloud project to
+  verify that all cells run cleanly, then sanitize any saved outputs that
+  contain project-specific IDs or temporary job URLs before committing.
 
-#### Step 2: Run the AI-Powered Scripts (Recommended Local Method)
+### Step 2: Sync Metadata Manifests and Documentation
 
-This is the easiest way to ensure your contribution is compliant and well-documented.
+1. Add or update the notebook entry in `.ci/index.json` (and any applicable
+   `.ci/samples_*.json` manifest). Each entry must include the required fields
+   (`title`, `description`, `category`, `sub_category`, `url`, `created_at`)
+   pointing to the exact file path on `main`.
+2. Add or update the corresponding row in the notebook tables in `README.md` so
+   `README.md` stays in sync with `.ci/index.json`.
 
-1.  **Set up your API Key**: Make sure you have a Gemini API key and have set it as an environment variable:
-    ```bash
-    export GEMINI_API_KEY="YOUR_API_KEY"
-    ```
-2.  **Stage your new notebook**: Use `git` to add your new notebook file to the staging area.
-    ```bash
-    git add notebooks/<category>/<sub_category>/your_new_notebook.ipynb
-    ```
-3.  **Run the Enhancement Script**: This script will standardize your notebook by adding the license, platform links, and improving documentation where needed.
-    ```bash
-    python .ci/scripts/enhance_notebook.py
-    ```
-4.  **Run the Documentation Script**: This script will generate the metadata for your notebook and automatically update the `.ci/index.json` and `README.md` files.
-    ```bash
-    python .ci/scripts/generate_docs.py
-    ```
-5.  **Commit all changes**: Add all the files that were created or modified by the scripts and commit them.
-    ```bash
-    git add .
-    git commit -m "feat: Add new notebook for X"
-    ```
+### Step 3: Run Local Validation Checks
 
-#### Step 3: Create a Pull Request
+Run the deterministic manifest validation checks locally before opening a pull
+request:
 
--   Create a Pull Request from your `feat/<new_notebook>` branch to the `main` branch.
--   The PR title should follow the [Conventional Commits](https://www.conventionalcommits.org/) specification (e.g., `feat: Add housing price prediction notebook`).
+```bash
+python .ci/scripts/validate_entries.py --file .ci/index.json
+python .ci/scripts/validate_entries.py --file .ci/samples_spark.json --allow-subset
+python .ci/scripts/validate_entries.py --file .ci/samples_spark_connect.json --allow-subset
+python .ci/scripts/validate_entries.py --file .ci/samples_bigquery.json --allow-subset
+```
 
-### The Automated CI/CD Workflow
+Confirm that:
+- Every modified `.ipynb` file is valid JSON / `nbformat` v4.
+- Apache-2.0 license headers are present.
+- `README.md` notebook links match `.ci/index.json`.
+- Zero hardcoded project IDs, secrets, or deprecated bucket/metastore references
+  remain in code or saved outputs.
 
-When you create a pull request, our GitHub Actions workflow will automatically perform the following steps:
+### Step 4: Commit, Rebase, and Open a Pull Request
 
-1.  **Validation**: It first runs the `.ci/scripts/validate_entries.py` script to validate `index.json` and `samples_*.json`.
-2.  **AI-Powered Autofix (If Validation Fails)**: If the validation fails (e.g., you forgot to run the scripts locally), the `autofix-docs` job will be triggered. This job:
-    -   Runs the **enhancement script** to standardize your notebook.
-    -   Runs the **documentation script** to generate and add the required metadata to `index.json` and `README.md`.
-    -   Commits these changes directly to your pull request branch. The validation will then re-run and should pass.
+1. Commit your changes using Conventional Commits:
+   ```bash
+   git add <your-files>
+   git commit -m "feat: add <topic> notebook"
+   ```
+2. Rebase onto the latest `origin/main`:
+   ```bash
+   git fetch origin
+   git rebase origin/main
+   ```
+3. Push your `<type>/<topic>` branch and open a pull request against `main`,
+   completing the pull request checklist.
+4. Address all deterministic CI checks, Gemini Code Assist suggestions, and
+   maintainer review comments. Once approved, squash-merge into `main` and
+   delete the branch.
 
-### Manual Contribution (For Reference)
+## Conventional Commit Types
 
-If you prefer to do things manually, you will need to:
-1.  Add the Apache 2.0 license and the platform links table to your notebook.
-2.  Add a new entry for your notebook to the `.ci/index.json` file.
-3.  Add a new row for your notebook to the table in the `README.md` file.
-4.  Run `.ci/scripts/validate_entries.py` to confirm your `index.json` changes are valid.
+| Type | Title | Description |
+|------|-------|-------------|
+| `feat` | Features | A new feature or notebook. |
+| `fix` | Bug Fixes | A bug fix. |
+| `docs` | Documentation | Changes to documentation only (e.g., `README.md`, `CONTRIBUTING.md`, guides). |
+| `style` | Styles | Formatting or style changes that do not affect code behavior. |
+| `refactor` | Code Refactoring | A code change that neither fixes a bug nor adds a feature. |
+| `perf` | Performance | A code change that improves performance. |
+| `test` | Tests | Adding missing tests or correcting existing tests. |
+| `chore` | Chores | Routine maintenance tasks that do not modify notebook logic or CI. |
+| `build` | Build System | Changes affecting dependencies or packaging. |
+| `ci` | Continuous Integration | Changes to GitHub Actions workflows or `.ci/scripts/` validators. |
+| `revert` | Reverts | Reverts a previous commit. |
 
-Type |	Title	| Description  |
------ |---------| ------------- |
-feat |	Features	| A new feature or notebook.  |
-fix |	Bug Fixes	| A bug fix.  |
-docs |	Documentation	| Changes to documentation only (e.g., README, API docs).  |
-style |	Styles	| Code style changes that do not affect the meaning of the code (e.g., white-space, formatting, missing semi-colons).  |
-refactor |	Code Refactoring	| A code change that neither fixes a bug nor adds a feature.  |
-perf |	Performance	| A code change that improves performance.  |
-test |	Tests	| Adding missing tests or correcting existing tests.  |
-chore |	Chores	| Changes to the build process, auxiliary tools, or configurations that don't relate to production code.  |
-build |	Build System	| Changes that affect the build system or external dependencies.  |
-ci |	Continuous Integration	| Changes to CI configuration files and scripts (e.g., GitHub Actions).  |
-revert |	Reverts	| Reverts a previous commit.  |
-
-### Community Guidelines
+## Community Guidelines
 
 This project follows
 [Google's Open Source Community Guidelines](https://opensource.google/conduct/).
