@@ -52,7 +52,18 @@ Google Cloud products quickstarts:
 | [Apache Iceberg on BQ Quickstart](./notebooks/quickstart/iceberg/iceberg_quickstart.ipynb) | Quickstart | Iceberg | BigQuery, Apache Iceberg |
 | [Agent2Agent Quickstart](./notebooks/quickstart/agent2agent/a2a_quickstart.ipynb) | Quickstart | Agent2Agent | Gemini, Google ADK, A2A, Gemini Enterprise |
 | [Google ADK Session management with Cloud SQL](./notebooks/quickstart/google_adk/adk_session_with_cloudsql.ipynb) | Quickstart | Google ADK | Gemini, Google ADK, Cloud SQL, SQLite |
-| [Getting started: interactive Serverless Spark notebook](./notebooks/spark-hub-code-samples/new-notebook/demo.ipynb) | Quickstart | Spark Hub Code Samples | PySpark, Spark Connect, Managed Service for Apache Spark (Serverless) |
+
+### Spark Hub Code Samples
+
+Interactive notebooks, Spark SQL demos, and dbt pipelines powering the Managed Service for Apache Spark overview page in the Google Cloud console (see [notebooks/spark-hub-code-samples/README.md](./notebooks/spark-hub-code-samples/README.md) for the full catalog):
+
+| Title | Folder / Path | Description |
+|-------|---------------|-------------|
+| [Getting started: interactive Serverless Spark notebook](./notebooks/spark-hub-code-samples/new-notebook/demo.ipynb) | `new-notebook/` | Starter notebook using `ManagedSparkSession` on Managed Service for Apache Spark |
+| [Exploratory Analysis](./notebooks/spark-hub-code-samples/04-exploratory-analysis/demo.ipynb) | `04-exploratory-analysis/` | Interactive exploratory data analysis on Serverless Spark |
+| [Fraud Detection](./notebooks/spark-hub-code-samples/201-fraud-detection/demo.ipynb) | `201-fraud-detection/` | Fraud detection ML workflow on Managed Service for Apache Spark |
+| [PCB Defect Detection](./notebooks/spark-hub-code-samples/202-pcb-defect-detection/demo.ipynb) | `202-pcb-defect-detection/` | Visual PCB defect detection demo on Managed Service for Apache Spark |
+| [Production-grade dbt Pipelines](./notebooks/spark-hub-code-samples/51-dbt-pipelines/) | `51-dbt-pipelines/` | Bronze/Silver/Gold medallion dbt models on Managed Service for Apache Spark |
 
 ## Public Datasets
 The notebooks read public data from Google Cloud's **Borderless Lakehouse Public Datasets** (`lakehouse-public-data` and `biglake-public-nyc-taxi-iceberg`), **BigQuery Public Datasets** (`bigquery-public-data`), and Google-maintained multimodal samples in **[gs://cloud-samples-data](https://console.cloud.google.com/storage/browser/cloud-samples-data)**.
@@ -95,7 +106,7 @@ Navigate to the JupyterLab home screen and click on **Notebooks** to browse the 
 5) For the **PySpark notebooks**, connect directly to **[Managed Service for Apache Spark](https://cloud.google.com/products/managed-service-for-apache-spark)** (serverless) using `google-cloud-spark-connect` (`ManagedSparkSession`, Runtime `4.0`):
     - 5.1) [*Managed Service for Apache Spark (Serverless)*] Use `ManagedSparkSession.builder` directly (with your `PROJECT_ID`, `REGION`, and `SUBNET`) or create a [Session Template / Runtime Profile](https://cloud.google.com/dataproc-serverless/docs/guides/create-serverless-sessions-templates). Ensure your VPC subnet has Private Google Access enabled ([network configuration](https://cloud.google.com/dataproc-serverless/docs/concepts/network)).
     - 5.2) [*Local runtime*] Use your local PySpark runtime for quick local experiments.
-6) For the **BigFrames and BigQuery AI SQL notebooks**, no Spark session is required—run from any Python environment and processing runs serverless in BigQuery in your Google Cloud project.
+6) For the **BigFrames and BigQuery AI SQL notebooks**, no Spark session is required; run from any Python environment and processing runs serverless in BigQuery in your Google Cloud project.
 
 #### BigQuery Jupyter Plugin
 
