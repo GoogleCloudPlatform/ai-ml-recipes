@@ -67,6 +67,18 @@ information on using pull requests.
   - **BigQuery Public Datasets** (`bigquery-public-data`)
   - **Google Cloud Sample Data** (`gs://cloud-samples-data`) for multimodal
     assets (PDFs, images, videos)
+- Use current Google Cloud SDKs, runtimes, and product naming:
+  - **Managed Service for Apache Spark** (serverless): use
+    `google-cloud-spark-connect` (`ManagedSparkSession`) targeting Runtime
+    `"4.0"` with a parameterized `SUBNET = "default"` (fall back to Runtime
+    `"3.0"` only if a required third-party library does not yet support
+    Spark 4.2, and document why).
+  - **Gemini Enterprise** (formerly Vertex AI): use the `google-genai` SDK
+    (`vertexai=True`, `location="global"` or `"us"`) or BigQuery `AI.GENERATE`
+    with **Gemini 4** models (`gemini-4-hydrogen` for batch/multimodal
+    extraction, `gemini-4-neon` for complex reasoning/agentic workflows). Use
+    `gemini-3.8-flash` only for supervised fine-tuning (`us`/`eu` multi-region)
+    until Gemini 4 SFT is supported.
 - Include the standard **Apache-2.0 license header** as the first code cell and
   clear Overview, Costs, and Setup sections.
 - Use placeholders such as `<YOUR_GCP_PROJECT>` and `<YOUR_TEMP_BUCKET>` for
@@ -79,12 +91,26 @@ information on using pull requests.
 
 ### Step 2: Sync Metadata Manifests and Documentation
 
-1. Add or update the notebook entry in `.ci/index.json` (and any applicable
-   `.ci/samples_*.json` manifest). Each entry must include the required fields
-   (`title`, `description`, `category`, `sub_category`, `url`, `created_at`)
-   pointing to the exact file path on `main`.
-2. Add or update the corresponding row in the notebook tables in `README.md` so
-   `README.md` stays in sync with `.ci/index.json`.
+Use the local-only deterministic helper script (zero API keys required) to add
+a new notebook entry to `.ci/index.json` and insert its matching row into
+`README.md`:
+
+```bash
+python .ci/scripts/add_notebook_entry.py \
+  --notebook notebooks/<category>/<sub_category>/your_notebook.ipynb \
+  --title "Your Notebook Title" \
+  --description "Concise summary of the recipe." \
+  --category "<Category>" \
+  --sub-category "<Sub Category>" \
+  --industry "<Industry>" \
+  --technologies "PySpark, Managed Service for Apache Spark, Gemini"
+```
+
+Pass `--check` to preview changes in dry-run mode, or `--quickstart` for
+entries belonging in the quickstarts table. You may also update `.ci/index.json`
+(and any applicable `.ci/samples_*.json` manifest) and `README.md` manually,
+ensuring all 6 `NotebookData` fields (`title`, `description`, `category`,
+`sub_category`, `url`, `created_at`) are populated and synced.
 
 ### Step 3: Run Local Validation Checks
 
@@ -99,14 +125,16 @@ python .ci/scripts/validate_entries.py --file .ci/samples_bigquery.json --allow-
 python .ci/scripts/validate_readme_sync.py
 python .ci/scripts/validate_licenses.py
 python .ci/scripts/validate_security.py
+python .ci/scripts/validate_modern_apis.py
 ```
 
 Confirm that:
-- Every modified `.ipynb` file is valid JSON / `nbformat` v4.
+- Every modified `.ipynb` file is valid `nbformat` v4 JSON, passes Python AST
+  parsing, and has accurate platform-link paths.
 - Apache-2.0 license headers are present.
 - `README.md` notebook links match `.ci/index.json`.
-- Zero hardcoded project IDs, secrets, or deprecated bucket/metastore references
-  remain in code or saved outputs.
+- Zero hardcoded project IDs, secrets, deprecated SDKs/models, or legacy
+  bucket/metastore references remain in code or saved outputs.
 
 ### Step 4: Commit, Rebase, and Open a Pull Request
 
@@ -122,9 +150,9 @@ Confirm that:
    ```
 3. Push your `<type>/<topic>` branch and open a pull request against `main`,
    completing the pull request checklist.
-4. Address all deterministic CI checks, Gemini Code Assist suggestions, and
-   maintainer review comments. Once approved, squash-merge into `main` and
-   delete the branch.
+4. Address all deterministic CI checks (including PR title Conventional Commits
+   validation), Gemini Code Assist suggestions, and maintainer review comments.
+   Once approved, squash-merge into `main` and delete the branch.
 
 ## Conventional Commit Types
 

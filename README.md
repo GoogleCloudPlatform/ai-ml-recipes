@@ -1,63 +1,63 @@
-# AI/ML Recipes for Vertex AI, Serverless Spark and BigQuery
+# AI/ML Recipes for Gemini Enterprise, Managed Service for Apache Spark, and BigQuery
 
-AI/ML Recipes for Vertex AI, Serverless Spark and BigQuery open-source project is an effort to jumpstart your development of data processing and machine learning notebooks using VertexAI, BigQuery and Dataproc's distributed processing capabilities.
+AI/ML Recipes for Gemini Enterprise, Managed Service for Apache Spark, and BigQuery is an open-source repository to jumpstart data processing, machine learning, and generative AI notebooks using **Gemini Enterprise** (formerly Vertex AI), **BigQuery**, and **[Managed Service for Apache Spark](https://cloud.google.com/products/managed-service-for-apache-spark)** (serverless, formerly Dataproc Serverless).
 
-We are release a set of machine learning focused notebooks, for you to adapt, extend, and use to solve your use cases using your own data.  
-You can easily clone the repo and start executing the notebooks right way using your Dataproc cluster or Dataproc Serverless Runtime for the PySpark notebooks, and any environment for the [BigQuery Dataframes](https://cloud.google.com/python/docs/reference/bigframes/latest) (Bigframes) notebooks.
+We provide a collection of hands-on AI/ML notebooks for you to adapt, extend, and run on your own data.
+You can clone this repository and execute PySpark notebooks on Managed Service for Apache Spark (serverless Runtime 4.0 via `google-cloud-spark-connect`), and run [BigQuery DataFrames](https://cloud.google.com/python/docs/reference/bigframes/latest) (`bigframes`) and BigQuery AI SQL notebooks from any Python environment.
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/?cloudshell_git_repo=https://github.com/GoogleCloudPlatform/ai-ml-recipes.git)
 
 ## Notebooks
-Please refer to each notebooks folder documentation for more information:
+Please refer to each notebook folder's documentation for more information:
 
 | Title | Industry | Topic | Sub Topic | Main Technologies |
 |-------|----------|-------|-----------|----------------|
-| [Fine-tuning Gemini for Domain Specificity](./notebooks/generative_ai/finetuning/translation_finetuning.ipynb) | Media & Entertainment | Generative AI | Fine tuning | PySpark, Iceberg. Gemini |
+| [Fine-tuning Gemini for Domain Specificity](./notebooks/generative_ai/finetuning/translation_finetuning.ipynb) | Media & Entertainment | Generative AI | Fine tuning | PySpark, Iceberg, Gemini |
 | [Generate description from videos using PySpark and Gemini](./notebooks/generative_ai/content_generation/description_from_video.ipynb) | Retail | Generative AI | Content Generation | PySpark, GCS, Gemini |
 | [Processing images with generative AI](./notebooks/generative_ai/content_generation/product_attributes_from_image.ipynb) | Retail | Generative AI | Content Generation | PySpark, GCS, Gemini |
-| [Customer Price Index forecast using PySpark and Monte Carlo](./notebooks/sampling/monte_carlo/customer_price_index.ipynb) | Financial | Sampling | Monte Carlo method | PySpark, GCS, NumPy |
+| [Customer Price Index forecast using PySpark and Monte Carlo](./notebooks/sampling/monte_carlo/customer_price_index.ipynb) | Financial | Sampling | Monte Carlo method | PySpark, Iceberg, NumPy |
 | [Multimodal content enrichment](./notebooks/generative_ai/content_generation/banner_advertising_understanding.ipynb) | Retail | Generative AI | Content Generation | BigFrames, GCS, Gemini, BigQuery |
-| [Toxicity classification using Gemini fine-tuned](./notebooks/generative_ai/classification/toxicity_classification.ipynb) | Gaming | Generative AI | Classification | BigFrames, Gemini, Vertex AI |
+| [Toxicity classification using Gemini fine-tuned](./notebooks/generative_ai/classification/toxicity_classification.ipynb) | Gaming | Generative AI | Classification | BigFrames, Gemini, Gemini Enterprise |
 | [Unstructured document analysis with AI](./notebooks/generative_ai/summarization/automated_contract_risk_and_compliance_review.ipynb) | Financial | Generative AI | Summarization | BigQuery, SQL, Gemini |
-| [Asset Price Forecast using Iceberg and Prophet](./notebooks/forecast/asset_price_forecast.ipynb) | Finance | Forecast | Prophet | PySpark, Dataproc Serverless, Apache Iceberg, Prophet, BigQuery, GCS |
-| [Propensity Modeling & Churn Predictions](./notebooks/analytics/purchase_predictions_spark.ipynb) | Retail | Analytics | Purchase Predictions | PySpark, Spark ML, BigQuery, Dataproc, GCS |
+| [Asset Price Forecast using Iceberg and Prophet](./notebooks/forecast/asset_price_forecast.ipynb) | Finance | Forecast | Prophet | PySpark, Managed Service for Apache Spark, Apache Iceberg, Prophet, BigQuery, GCS |
+| [Propensity Modeling & Churn Predictions](./notebooks/analytics/purchase_predictions_spark.ipynb) | Retail | Analytics | Purchase Predictions | PySpark, Spark ML, BigQuery, Managed Service for Apache Spark, GCS |
 | [Time Series Forecast](./notebooks/forecast/arima_timesfm_bigquery.ipynb) | Retail | Forecast | ARIMA and TimesFM | BigQuery, BigQuery ML, ARIMA, TimesFM, Python, Matplotlib |
 | [Time Series Forecast (Antigravity)](./notebooks/forecast/arima_timesfm_bigquery_ag.ipynb) | Retail | Forecast | ARIMA and TimesFM | BigQuery, BigQuery ML, ARIMA, TimesFM, Python, Matplotlib |
 | [Data Engineering with GeoSpacial data](./notebooks/analytics/assessing_risks_geospatial_bqml.ipynb) | Agriculture | Analytics | Geospatial | BigQuery, Google Earth Engine, BigFrames, GeoPandas, BigQuery ML |
-| [Product Data Analysis using BigQuery](./notebooks/analytics/investigating_poor_product_sales.ipynb) | Retail | Analytics | Performance Analysis | BigQuery, Vertex AI, XGBoost, Pandas |
+| [Product Data Analysis using BigQuery](./notebooks/analytics/investigating_poor_product_sales.ipynb) | Retail | Analytics | Performance Analysis | BigQuery, Gemini Enterprise, XGBoost, Pandas |
 | [Vector Search and embeddings](./notebooks/analytics/image_based_home_search.ipynb) | Real Estate | Analytics | Image Search | BigQuery, BigQuery ML, Gemini, GCS, SQL, Python |
 | [Customer Segmentation](./notebooks/analytics/identifying_customer_segments.ipynb) | Retail | Analytics | Identifying Customer Segments | BigQuery, BigQuery ML, Gemini, Generative AI, SQL, K-Means Clustering |
 | [Movie reviews sentiment analysis using PySpark and Gemini](./notebooks/generative_ai/sentiment_analysis/sentiment_analysis_movie_reviews.ipynb) | Media & Entertainment | Generative AI | Sentiment Analysis | PySpark, Spark Connect, Gemini, BigQuery |
-| [Housing prices prediction](./notebooks/regression/decision_tree_regression/housing_prices_prediction.ipynb) | Financial | Regression | Decision Tree Regression | PySpark, Spark ML, GCS |
-| [Wine quality classification using Logistic Regression and PySpark](./notebooks/classification/logistic_regression/wine_quality_classification_mlr.ipynb) | Retail | Classification | Logistic Regression | PySpark, Spark ML, GCS |
+| [Housing prices prediction](./notebooks/regression/decision_tree_regression/housing_prices_prediction.ipynb) | Financial | Regression | Decision Tree Regression | PySpark, Spark ML, Iceberg |
+| [Wine quality classification using Logistic Regression and PySpark](./notebooks/classification/logistic_regression/wine_quality_classification_mlr.ipynb) | Retail | Classification | Logistic Regression | PySpark, Spark ML, Iceberg |
 | [Predict penguim weight using Linear Regression and Bigframes](./notebooks/regression/linear_regression/penguim_weight_prediction.ipynb) | Environmental | Regression | Linear Regression | BigFrames, BigQuery |
-| [Predictive Maintenance for machines](./notebooks/classification/linear_support_vector_machine/predictive_maintenance.ipynb) | Manufacturing | Classification | Linear Support Vector Machine | PySpark, Spark ML, GCS |
-| [SMS Spam Filtering using PySpark and Spark ML](./notebooks/classification/multilayer_perceptron_classifier/sms_spam_filtering.ipynb) | Telecom | Classification | Multilayer Perceptron Classifier | PySpark, Spark ML, GCS |
-| [Bike Trip Duration Prediction using PySpark and BigQuery](./notebooks/regression/random_forest_regression/bike_trip_duration_prediction.ipynb) | Mobility | Regression | Random Forest Regression | PySpark, Spark ML, BigQuery |
-| [PDF summarization using Gemini and PySpark](./notebooks/generative_ai/summarization/pdf_contracts_summarization.ipynb) | Financial | Generative AI | Summarization | PySpark, SparkML, Gemini, BigQuery |
+| [Predictive Maintenance for machines](./notebooks/classification/linear_support_vector_machine/predictive_maintenance.ipynb) | Manufacturing | Classification | Linear Support Vector Machine | PySpark, Spark ML, Iceberg |
+| [SMS Spam Filtering using PySpark and Spark ML](./notebooks/classification/multilayer_perceptron_classifier/sms_spam_filtering.ipynb) | Telecom | Classification | Multilayer Perceptron Classifier | PySpark, Spark ML, Iceberg |
+| [Bike Trip Duration Prediction using PySpark and BigQuery](./notebooks/regression/random_forest_regression/bike_trip_duration_prediction.ipynb) | Mobility | Regression | Random Forest Regression | PySpark, Managed Service for Apache Spark, Spark ML, BigQuery |
+| [PDF summarization using Gemini and PySpark](./notebooks/generative_ai/summarization/pdf_contracts_summarization.ipynb) | Financial | Generative AI | Summarization | PySpark, Managed Service for Apache Spark, Gemini, BigQuery |
 | [Accelerated Data Analytics with Google Cloud and NVIDIA](./notebooks/analytics/gpu_accelerated_analytics.ipynb) | IT Services | Analytics | GPU Accelerated Analytics | pandas, cuDF, NVIDIA GPUs, Google Cloud, Colab Enterprise, Google Cloud Storage, pyarrow, Matplotlib, NumPy |
 | [Accelerated Data Science with Google Cloud and NVIDIA](./notebooks/regression/gpu_accelerated_regression/gpu_accelerated_regression.ipynb) | Mobility | Regression | GPU Accelerated Regression | NVIDIA CUDA-X, cuDF, cuML, XGBoost, pandas, scikit-learn, Google Cloud, Colab Enterprise, Google Cloud Storage |
-| [Data Science with PySpark and Distributed XGBoost](./notebooks/regression/distributed_pyspark_xgboost/distributed_pyspark_xgboost.ipynb) | Mobility | Regression | Distributed Pyspark Xgboost | PySpark, Apache Spark, XGBoost, Spark MLlib, Spark SQL, GCS, Pandas |
-| [Product Data Analysis using PySpark and Gemini](./notebooks/analytics/investigating_poor_product_sales_pyspark.ipynb) | Retail | Analytics | Performance Analysis | PySpark, Gemini, XGBoost, Vertex AI, Spark ML, GCS, Matplotlib, Pandas |
+| [Data Science with PySpark and Distributed XGBoost](./notebooks/regression/distributed_pyspark_xgboost/distributed_pyspark_xgboost.ipynb) | Mobility | Regression | Distributed Pyspark Xgboost | PySpark, Managed Service for Apache Spark, XGBoost, Spark MLlib, Spark SQL, Iceberg, Pandas |
+| [Product Data Analysis using PySpark and Gemini](./notebooks/analytics/investigating_poor_product_sales_pyspark.ipynb) | Retail | Analytics | Performance Analysis | PySpark, Gemini, XGBoost, Gemini Enterprise, Spark ML, GCS, Matplotlib, Pandas |
 
 
 Google Cloud products quickstarts:
 
 | Title | Topic | Sub Topic | Main Technologies |
 |-------|-------|-----------|----------------|
-| [Delta format in GCS Quickstart](./notebooks/quickstart/delta_format/delta_quickstart.ipynb) | Quickstart | Delta | PySpark, GCS, Delta |
-| [Dataproc Metastore](./notebooks/quickstart/dataproc_metastore/metastore_spark_quickstart.ipynb) | Quickstart | Dataproc Metastore | PySpark, Dataproc Metastore |
+| [Delta format in GCS Quickstart](./notebooks/quickstart/delta_format/delta_quickstart.ipynb) | Quickstart | Delta | PySpark, Managed Service for Apache Spark, GCS, Delta |
+| [Borderless Lakehouse Iceberg REST Catalog Quickstart](./notebooks/quickstart/dataproc_metastore/metastore_spark_quickstart.ipynb) | Quickstart | Borderless Lakehouse | PySpark, Managed Service for Apache Spark, Apache Iceberg |
 | [Dataproc cluster insights with BigQuery](./notebooks/analytics/dataproc_cluster_insights_bigquery.ipynb) | Quickstart | Dataproc | BigQuery, Dataproc |
-| [Bigframes Quickstart](./notebooks/quickstart/bigframes/bigframes_quickstart.ipynb) |  Quickstart | Bigframes | BigFrames, BigQuery, Gemini |
+| [Bigframes Quickstart](./notebooks/quickstart/bigframes/bigframes_quickstart.ipynb) | Quickstart | Bigframes | BigFrames, BigQuery, Gemini |
 | [Apache Iceberg on BQ Quickstart](./notebooks/quickstart/iceberg/iceberg_quickstart.ipynb) | Quickstart | Iceberg | BigQuery, Apache Iceberg |
-| [Agent2Agent Quickstart](./notebooks/quickstart/agent2agent/a2a_quickstart.ipynb) | Quickstart | Agent2Agent | Gemini, Google ADK, A2A, Vertex AI |
+| [Agent2Agent Quickstart](./notebooks/quickstart/agent2agent/a2a_quickstart.ipynb) | Quickstart | Agent2Agent | Gemini, Google ADK, A2A, Gemini Enterprise |
 | [Google ADK Session management with Cloud SQL](./notebooks/quickstart/google_adk/adk_session_with_cloudsql.ipynb) | Quickstart | Google ADK | Gemini, Google ADK, Cloud SQL, SQLite |
 | [Getting started: interactive Serverless Spark notebook](./notebooks/spark-hub-code-samples/new-notebook/demo.ipynb) | Quickstart | Spark Hub Code Samples | PySpark, Spark Connect, Managed Service for Apache Spark (Serverless) |
 
 ## Public Datasets
 The notebooks read public data from Google Cloud's **Borderless Lakehouse Public Datasets** (`lakehouse-public-data` and `biglake-public-nyc-taxi-iceberg`), **BigQuery Public Datasets** (`bigquery-public-data`), and Google-maintained multimodal samples in **[gs://cloud-samples-data](https://console.cloud.google.com/storage/browser/cloud-samples-data)**.
 
-See the [Public Datasets guide](./public_datasets/public_datasets.ipynb) for the catalog overview, available namespaces and sample media paths, and working `DataprocSparkSession`, BigQuery, and BigFrames examples. For full Borderless Lakehouse catalog documentation, visit the [Borderless Lakehouse public datasets guide](https://docs.cloud.google.com/lakehouse/docs/public-datasets).
+See the [Public Datasets guide](./public_datasets/public_datasets.ipynb) for the catalog overview, available namespaces and sample media paths, and working `ManagedSparkSession` (`google-cloud-spark-connect`), BigQuery, and BigFrames examples. For full Borderless Lakehouse catalog documentation, visit the [Borderless Lakehouse public datasets guide](https://docs.cloud.google.com/lakehouse/docs/public-datasets).
 
 ### Antigravity <img src="docs/images/google_data_cloud/antigravity-color.svg" height="24" style="vertical-align: middle;"/> Data Cloud extension
 
@@ -71,10 +71,10 @@ These notebooks are available from your VSCode IDE when using the [Cloud Code ex
 
 <img src="docs/images/vscode-cloud-code.png" alt="drawing" width="1400"/>
 
-### Usage in Vertex AI Workbench notebooks
+### Usage in Gemini Enterprise Workbench notebooks
 
-These notebooks are available from within the Vertex AI Workbench notebooks environment.  
-Navigate to JupyterLab home screen and click on Notebooks to see the list of notebooks and a button for you to download/copy them into your environment.
+These notebooks are available from within the **Gemini Enterprise Workbench** (formerly Vertex AI Workbench) notebooks environment.
+Navigate to the JupyterLab home screen and click on **Notebooks** to browse the templates and copy them into your environment.
 
 <img src="docs/images/vertex-notebook-templates.png" alt="drawing" width="600"/>
 <br>
@@ -82,30 +82,30 @@ Navigate to JupyterLab home screen and click on Notebooks to see the list of not
 
 ## Usage in your local environment
 
-1) Install [gcloud cli](https://cloud.google.com/sdk/docs/install)
-2) Run `gcloud init` to setup your default GCP configuration
-3) Clone this repository by running  
-   ```git clone https://github.com/GoogleCloudPlatform/ai-ml-recipes.git```
-4) Install requirements by running ```pip install -r requirements.txt```
-5) For the **PySpark notebooks**, use one of the approaches using the *Dataproc Jupyter Plugin*:
-    - 5.1) [*PySpark Serverless Runtime on Google Cloud*] Create a *[Runtime Template](https://cloud.google.com/dataproc-serverless/docs/guides/create-serverless-sessions-templates)* with your desired runtime config, and use it to run your PySpark notebooks.
-        - Do not forget to ensure the correct network [configuration](https://cloud.google.com/dataproc-serverless/docs/concepts/network) 
-    - 5.2) [*Local runtime*] Use your local PySpark runtime
-6) For the **Bigframes notebooks**, you do not need PySpark, just any kernel/environment, and the processing will leverage BigQuery in your GCP project
-
+1) Install the [Google Cloud CLI (`gcloud`)](https://cloud.google.com/sdk/docs/install)
+2) Run `gcloud init` and `gcloud auth application-default login` to set up your default Google Cloud configuration
+3) Clone this repository:
+   ```bash
+   git clone https://github.com/GoogleCloudPlatform/ai-ml-recipes.git
+   ```
+4) Install requirements:
+   ```bash
+   pip install -r requirements.txt
+   ```
+5) For the **PySpark notebooks**, connect directly to **[Managed Service for Apache Spark](https://cloud.google.com/products/managed-service-for-apache-spark)** (serverless) using `google-cloud-spark-connect` (`ManagedSparkSession`, Runtime `4.0`):
+    - 5.1) [*Managed Service for Apache Spark (Serverless)*] Use `ManagedSparkSession.builder` directly (with your `PROJECT_ID`, `REGION`, and `SUBNET`) or create a [Session Template / Runtime Profile](https://cloud.google.com/dataproc-serverless/docs/guides/create-serverless-sessions-templates). Ensure your VPC subnet has Private Google Access enabled ([network configuration](https://cloud.google.com/dataproc-serverless/docs/concepts/network)).
+    - 5.2) [*Local runtime*] Use your local PySpark runtime for quick local experiments.
+6) For the **BigFrames and BigQuery AI SQL notebooks**, no Spark session is required—run from any Python environment and processing runs serverless in BigQuery in your Google Cloud project.
 
 #### BigQuery Jupyter Plugin
 
-We recommend leveraging the [BigQuery Jupyter Plugin](https://github.com/GoogleCloudDataproc/dataproc-jupyter-plugin), which will be available in your local environment just by installing the dependency running ```pip install -r requirements.txt```. This will enable you to:
+We also recommend the [BigQuery Jupyter Plugin](https://github.com/GoogleCloudDataproc/dataproc-jupyter-plugin), installed automatically with `pip install -r requirements.txt`, which lets you:
 
-- Connect your Jupyterlab notebooks from anywhere to Dataproc
+- Connect JupyterLab notebooks to Managed Service for Apache Spark and Dataproc clusters
 - Develop in Python, SQL, Java/Scala, and R
-- Manage Dataproc clusters and jobs
-- Run notebooks in your favorite IDE that supports Jupyter using Dataproc as kernel
-- Deploy a notebook as a recurring job
-- View cloud and spark logs inside Jupyterlab
-- View your BigQuery datasets schema inside Jupyterlab
-- Manage your files on Google Cloud Storage (GCS)
+- Manage serverless sessions, clusters, and batch workloads
+- Deploy notebooks as recurring jobs and inspect Cloud/Spark logs inside JupyterLab
+- Browse BigQuery datasets/schemas and Google Cloud Storage (GCS) buckets
 
 ## Contributing
 See the contributing [instructions](./CONTRIBUTING.md) to get started contributing.
@@ -117,4 +117,4 @@ All solutions within this repository are provided under the [Apache 2.0](https:/
 This repository and its contents are not an official Google Product.
 
 ## Contact
-Questions, issues, and comments can be raised via Github issues.
+Questions, issues, and comments can be raised via GitHub issues.
