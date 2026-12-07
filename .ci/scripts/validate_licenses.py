@@ -48,10 +48,17 @@ def check_file_license(full_path: Path) -> Optional[str]:
             nb = json.loads(full_path.read_text(encoding="utf-8"))
         except Exception as exc:
             return f"could not parse notebook JSON: {exc}"
+        if not isinstance(nb, dict):
+            return f"malformed notebook: expected JSON object, got {type(nb).__name__}"
         cells = nb.get("cells")
         if not isinstance(cells, list) or not cells:
             return "notebook has no cells; first cell must contain the Apache-2.0 license header"
-        first_source = cells[0].get("source", "")
+        first_cell = cells[0]
+        if not isinstance(first_cell, dict):
+            return (
+                f"malformed first cell: expected object, got {type(first_cell).__name__}"
+            )
+        first_source = first_cell.get("source", "")
         if isinstance(first_source, list):
             header_text = "".join(str(part) for part in first_source)
         else:

@@ -108,8 +108,11 @@ def strip_jupyter_magics(source: str) -> Optional[str]:
 def validate_notebook_ast(nb: nbformat.NotebookNode) -> List[str]:
     """Validate Python syntax of every code cell in a parsed notebook."""
     errors: List[str] = []
-    for cell_idx, cell in enumerate(nb.get("cells", [])):
-        if cell.get("cell_type") != "code":
+    cells = nb.get("cells", [])
+    if not isinstance(cells, list):
+        return []
+    for cell_idx, cell in enumerate(cells):
+        if not isinstance(cell, dict) or cell.get("cell_type") != "code":
             continue
         source = cell.get("source", "")
         if isinstance(source, list):
@@ -145,8 +148,11 @@ def validate_platform_links(nb: nbformat.NotebookNode, rel_path: str) -> List[st
     errors: List[str] = []
     expected = PurePosixPath(rel_path).as_posix()
 
-    for cell_idx, cell in enumerate(nb.get("cells", [])):
-        if cell.get("cell_type") != "markdown":
+    cells = nb.get("cells", [])
+    if not isinstance(cells, list):
+        return []
+    for cell_idx, cell in enumerate(cells):
+        if not isinstance(cell, dict) or cell.get("cell_type") != "markdown":
             continue
         source = cell.get("source", "")
         if isinstance(source, list):

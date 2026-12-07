@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import re
 import sys
@@ -59,6 +60,18 @@ DEPRECATED_API_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
 SELF_EXEMPT = frozenset({".ci/scripts/validate_modern_apis.py"})
 
 
+def _scan_lines(lines: List[str], location_prefix: str) -> List[str]:
+    findings: List[str] = []
+    for line_no, line in enumerate(lines, start=1):
+        for label, pattern in DEPRECATED_API_PATTERNS:
+            match = pattern.search(line)
+            if match:
+                findings.append(
+                    f"{location_prefix}:{line_no}: {label} (matched '{match.group(0)}')"
+                )
+    return findings
+
+
 def scan_file(repo_root: Path, rel_path: str) -> List[str]:
     """Scan a single file for deprecated SDKs or model IDs."""
     if rel_path in SELF_EXEMPT:
@@ -73,15 +86,43 @@ def scan_file(repo_root: Path, rel_path: str) -> List[str]:
     except OSError as exc:
         return [f"{rel_path}: could not read file: {exc}"]
 
-    findings: List[str] = []
-    for line_no, line in enumerate(text.splitlines(), start=1):
-        for label, pattern in DEPRECATED_API_PATTERNS:
-            match = pattern.search(line)
-            if match:
+    if full_path.suffix == ".ipynb":
+        try:
+            notebook = json.loads(text)
+        except Exception as exc:
+            return [f"{rel_path}: could not parse notebook JSON: {exc}"]
+        if not isinstance(notebook, dict):
+            return [
+                f"{rel_path}: malformed notebook (expected JSON object, got {type(notebook).__name__})"
+            ]
+        cells = notebook.get("cells")
+        if not isinstance(cells, list):
+            return [f"{rel_path}: malformed notebook ('cells' must be a list)"]
+
+        findings: List[str] = []
+        for cell_idx, cell in enumerate(cells):
+            if not isinstance(cell, dict):
                 findings.append(
-                    f"{rel_path}:{line_no}: {label} (matched '{match.group(0)}')"
+                    f"{rel_path}: malformed cell [{cell_idx}] "
+                    f"(expected object, got {type(cell).__name__})"
                 )
-    return findings
+                continue
+            if cell.get("cell_type") != "code":
+                continue
+            source = cell.get("source", "")
+            if isinstance(source, list):
+                source_text = "".join(str(part) for part in source)
+            else:
+                source_text = str(source)
+            findings.extend(
+                _scan_lines(
+                    source_text.splitlines(),
+                    f"{rel_path} (code cell [{cell_idx}])",
+                )
+            )
+        return findings
+
+    return _scan_lines(text.splitlines(), rel_path)
 
 
 def main() -> int:
