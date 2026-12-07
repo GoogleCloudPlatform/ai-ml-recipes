@@ -48,7 +48,15 @@ jobs:
       - name: Install validation dependencies
         run: pip install --no-cache-dir nbformat==5.11.1
 
-      - name: Validate notebooks with nbformat
+      - name: Validate PR title (Conventional Commits)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python .ci/scripts/validate_pr_title.py
+
+      - name: Validate notebooks (nbformat, platform links, Python AST)
+        env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
         run: python .ci/scripts/validate_notebooks.py
 
       - name: Validate notebook catalog manifests
@@ -70,3 +78,8 @@ jobs:
         env:
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
         run: python .ci/scripts/validate_security.py
+
+      - name: Check for deprecated Gemini SDKs and model IDs
+        env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+        run: python .ci/scripts/validate_modern_apis.py
