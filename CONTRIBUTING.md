@@ -88,14 +88,17 @@ information on using pull requests.
 
 ### Step 3: Run Local Validation Checks
 
-Run the deterministic manifest validation checks locally before opening a pull
-request:
+Run the deterministic validation checks locally before opening a pull request:
 
 ```bash
+python .ci/scripts/validate_notebooks.py
 python .ci/scripts/validate_entries.py --file .ci/index.json
 python .ci/scripts/validate_entries.py --file .ci/samples_spark.json --allow-subset
 python .ci/scripts/validate_entries.py --file .ci/samples_spark_connect.json --allow-subset
 python .ci/scripts/validate_entries.py --file .ci/samples_bigquery.json --allow-subset
+python .ci/scripts/validate_readme_sync.py
+python .ci/scripts/validate_licenses.py
+python .ci/scripts/validate_security.py
 ```
 
 Confirm that:
