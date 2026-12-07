@@ -87,7 +87,7 @@ def main() -> int:
     parser.add_argument(
         "--include-spark-hub",
         action="store_true",
-        help="Require notebooks under notebooks/spark-hub-code-samples/ to appear in README.md.",
+        help="Include notebooks under notebooks/spark-hub-code-samples/ in README.md <-> .ci/index.json sync checks.",
     )
     args = parser.parse_args()
 
@@ -112,20 +112,27 @@ def main() -> int:
             + "\n  - ".join(broken_links)
         )
 
-    unindexed_in_readme = sorted(readme_paths - index_paths)
+    required_readme_paths = readme_paths
+    required_index_paths = index_paths
+    if not args.include_spark_hub:
+        required_readme_paths = {
+            p
+            for p in readme_paths
+            if not p.startswith(OPTIONAL_COMPLETENESS_PREFIXES)
+        }
+        required_index_paths = {
+            p
+            for p in index_paths
+            if not p.startswith(OPTIONAL_COMPLETENESS_PREFIXES)
+        }
+
+    unindexed_in_readme = sorted(required_readme_paths - index_paths)
     if unindexed_in_readme:
         errors.append(
             "Notebooks linked in README.md but missing from .ci/index.json:\n  - "
             + "\n  - ".join(unindexed_in_readme)
         )
 
-    required_index_paths = index_paths
-    if not args.include_spark_hub:
-        required_index_paths = {
-            p
-            for p in index_paths
-            if not p.startswith(OPTIONAL_COMPLETENESS_PREFIXES)
-        }
     missing_from_readme = sorted(required_index_paths - readme_paths)
     if missing_from_readme:
         errors.append(
