@@ -12,79 +12,202 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import json
-import glob
+"""Validate .ci/*.json notebook manifests against the NotebookData schema."""
+
+from __future__ import annotations
+
 import argparse
+import json
+from pathlib import Path, PurePosixPath
 import sys
-from typing import Dict, List, Set
+from typing import Any, Dict, List, Set
 
-GITHUB_URL_PREFIX = "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main"
+from _git_utils import find_repo_root, list_repo_files
+
+ALLOWED_URL_PREFIXES = (
+    "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/",
+    "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/refs/heads/main/",
+)
+
+REQUIRED_FIELDS = frozenset(
+    {
+        "title",
+        "description",
+        "category",
+        "sub_category",
+        "url",
+        "created_at",
+    }
+)
+
+# Spark Hub console code samples maintain their own catalog in
+# notebooks/spark-hub-code-samples/README.md. Any manifest entry pointing to
+# them is still strictly validated; completeness over this directory is
+# optional by default and can be enforced with --include-spark-hub.
+OPTIONAL_COMPLETENESS_PREFIXES = ("notebooks/spark-hub-code-samples/",)
 
 
-def read_json(path) -> List[Dict]:
-    with open(path, "r") as f:
-        data = json.load(f)  # This will raise an error if JSON is invalid
-    return data
+def extract_notebook_rel_path(url: str) -> str:
+    """Extract and validate the repo-relative .ipynb path from a raw GitHub URL."""
+    for prefix in ALLOWED_URL_PREFIXES:
+        if url.startswith(prefix):
+            rel = url[len(prefix) :]
+            if not rel or rel.startswith("/") or ".." in PurePosixPath(rel).parts:
+                raise ValueError(f"Invalid notebook path in URL: {url}")
+            if not rel.endswith(".ipynb"):
+                raise ValueError(f"URL must reference a .ipynb file: {url}")
+            return PurePosixPath(rel).as_posix()
+    allowed_str = " or ".join(ALLOWED_URL_PREFIXES)
+    raise ValueError(f"URL must start with {allowed_str}: {url}")
 
 
-def get_notebook_urls() -> Set[str]:
-    """
-    Gets the raw URLs of all .ipynb files in the repository,
-    using the provided GitHub URL prefix.
-    """
-    notebook_urls = []
-    for filename in glob.iglob('**/*.ipynb', recursive=True):
-        # Construct the raw URL using the prefix and local path
-        raw_url = f"{GITHUB_URL_PREFIX}/{filename}"
-        notebook_urls.append(raw_url)
-    return set(notebook_urls)
+def get_repo_notebooks(repo_root: Path) -> Set[str]:
+    """Return repo-relative POSIX paths of all .ipynb files in the repository."""
+    return {p for p in list_repo_files(repo_root) if p.endswith(".ipynb")}
 
 
-def validate_index_json(notebook_urls: Set[str], current_index_data: List[Dict], allow_subset: bool = False):
-    """
-    Validates that the index JSON file contains valid entries.
+def read_json(path: Path) -> Any:
+    """Load and parse a JSON manifest file."""
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
 
-    Args:
-        notebook_urls: A set of all valid notebook URLs in the repo.
-        current_index_data: The data loaded from the JSON file.
-        allow_subset: If True, the JSON file does not need to contain all notebooks.
-    """
-    
-    # Check for uniqueness
-    current_urls_in_index = [entry["url"] for entry in current_index_data]
-    if len(current_urls_in_index) != len(set(current_urls_in_index)):
-        raise ValueError(f"URLs are not unique in the provided JSON file.")
 
-    # Check validity: Every URL in the index MUST exist in the repo 
-    for entry in current_index_data:
+def validate_manifest(
+    repo_notebooks: Set[str],
+    manifest_data: Any,
+    allow_subset: bool = False,
+    include_spark_hub: bool = False,
+) -> List[str]:
+    """Validate manifest entries and return a list of validation error messages."""
+    errors: List[str] = []
+
+    if not isinstance(manifest_data, list):
+        return [f"Manifest root must be a JSON array, got {type(manifest_data).__name__}."]
+
+    seen_urls: Set[str] = set()
+    seen_paths: Set[str] = set()
+
+    for idx, entry in enumerate(manifest_data):
+        if not isinstance(entry, dict):
+            errors.append(
+                f"Entry [{idx}] must be a JSON object, got {type(entry).__name__}."
+            )
+            continue
+
+        entry_keys = set(entry.keys())
+        missing_keys = sorted(REQUIRED_FIELDS - entry_keys)
+        extra_keys = sorted(entry_keys - REQUIRED_FIELDS)
+        if missing_keys:
+            errors.append(f"Entry [{idx}] missing required fields: {missing_keys}")
+        if extra_keys:
+            errors.append(f"Entry [{idx}] has unexpected extra fields: {extra_keys}")
+
+        for field in sorted(REQUIRED_FIELDS):
+            if field not in entry:
+                continue
+            val = entry[field]
+            if not isinstance(val, str) or not val.strip():
+                errors.append(
+                    f"Entry [{idx}] field '{field}' must be a non-empty string."
+                )
+
         url = entry.get("url")
-        if not url:
-             raise ValueError(f"Entry missing 'url' field: {entry}")
-        
-        if url not in notebook_urls:
-             raise ValueError(f"URL in index does not match any existing notebook in the repo: {url}")
+        if not isinstance(url, str) or not url.strip():
+            continue
 
-    # Check completeness: Every notebook in the repo MUST be in the index (unless allow_subset is True)
+        if url in seen_urls:
+            errors.append(f"Entry [{idx}] has duplicate url: {url}")
+        else:
+            seen_urls.add(url)
+
+        try:
+            rel_path = extract_notebook_rel_path(url)
+        except ValueError as exc:
+            errors.append(f"Entry [{idx}] {exc}")
+            continue
+
+        if rel_path in seen_paths:
+            errors.append(
+                f"Entry [{idx}] duplicates notebook path '{rel_path}' via url: {url}"
+            )
+        else:
+            seen_paths.add(rel_path)
+
+        if rel_path not in repo_notebooks:
+            errors.append(
+                f"Entry [{idx}] URL does not match any existing notebook in the repo: {url}"
+            )
+
     if not allow_subset:
-        index_urls_set = set(current_urls_in_index)
-        missing_urls = notebook_urls - index_urls_set
-        if missing_urls:
-            raise ValueError(f"Missing entries for notebooks: {missing_urls}")
+        required_notebooks = repo_notebooks
+        if not include_spark_hub:
+            required_notebooks = {
+                p
+                for p in repo_notebooks
+                if not p.startswith(OPTIONAL_COMPLETENESS_PREFIXES)
+            }
+        missing_notebooks = sorted(required_notebooks - seen_paths)
+        if missing_notebooks:
+            errors.append(
+                "Missing manifest entries for notebooks:\n  - "
+                + "\n  - ".join(missing_notebooks)
+            )
+
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Validate .ci/*.json notebook manifests against the NotebookData schema."
+    )
+    parser.add_argument(
+        "--file",
+        default=".ci/index.json",
+        help="Path to the JSON manifest file to validate (default: .ci/index.json).",
+    )
+    parser.add_argument(
+        "--allow-subset",
+        action="store_true",
+        help="Allow the manifest to contain a subset of repository notebooks.",
+    )
+    parser.add_argument(
+        "--include-spark-hub",
+        action="store_true",
+        help="Require notebooks under notebooks/spark-hub-code-samples/ in completeness checks.",
+    )
+    args = parser.parse_args()
+
+    repo_root = find_repo_root()
+    manifest_path = Path(args.file)
+    if not manifest_path.is_absolute():
+        manifest_path = repo_root / manifest_path
+
+    try:
+        manifest_data = read_json(manifest_path)
+    except Exception as exc:
+        print(f"Validation failed for {args.file}: could not read JSON: {exc}")
+        return 1
+
+    repo_notebooks = get_repo_notebooks(repo_root)
+    errors = validate_manifest(
+        repo_notebooks=repo_notebooks,
+        manifest_data=manifest_data,
+        allow_subset=args.allow_subset,
+        include_spark_hub=args.include_spark_hub,
+    )
+
+    if errors:
+        print(f"Validation failed for {args.file} ({len(errors)} issue(s)):")
+        for err in errors:
+            print(f"  * {err}")
+        return 1
+
+    print(
+        f"Validation successful for {args.file} "
+        f"({len(manifest_data)} entries validated)."
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Validate index JSON files.")
-    parser.add_argument("--file", default=".ci/index.json", help="Path to the JSON file to validate.")
-    parser.add_argument("--allow-subset", action="store_true", help="Allow the JSON file to contain a subset of all notebooks.")
-    
-    args = parser.parse_args()
-
-    try:
-        notebook_urls = get_notebook_urls()
-        current_index_data = read_json(args.file)
-        validate_index_json(notebook_urls, current_index_data, args.allow_subset)
-        print(f"Validation successful for {args.file}")
-
-    except Exception as e:
-        print(f"Validation failed: {e}")
-        sys.exit(1)
+    sys.exit(main())
