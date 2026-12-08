@@ -1,7 +1,7 @@
 [
     {
         "title": "Google ADK Session management with Cloud SQL",
-        "description": "Description: This notebook shows how to build and deploy an Agent Development Kit (ADK) agent that leverages different session services for conversation memory. It demonstrates using a local SQLite database for quick development and testing, and migrating to a production-ready Cloud SQL for PostgreSQL database for robust, scalable session management. The notebook covers setting up the agent with a Gemini model, configuring both session types, and observing how conversation history is stored and retrieved. Main technologies: Google ADK, Gemini, Cloud SQL, Vertex AI, SQLite, GCS. Industry: IT Services.",
+        "description": "Description: This notebook shows how to build and deploy an Agent Development Kit (ADK) agent on Gemini Enterprise using gemini-4-hydrogen and DatabaseSessionService for persistent conversation memory. It demonstrates using a local SQLite database (aiosqlite) for quick development and testing, and migrating to Cloud SQL for PostgreSQL via cloud-sql-python-connector (asyncpg) for production session management. Main technologies: Google ADK, Gemini, Cloud SQL, Gemini Enterprise, SQLite, GCS. Industry: IT Services.",
         "category": "Quickstart",
         "sub_category": "Google Adk",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/quickstart/google_adk/adk_session_with_cloudsql.ipynb",
@@ -9,7 +9,7 @@
     },
     {
         "title": "Customer Segmentation",
-        "description": "Description: This notebook demonstrates a data science approach to identify customer segments for targeted marketing. It addresses the business challenge of optimizing marketing budget allocation and maximizing ROI by moving beyond one-size-fits-all strategies. The notebook combines unsupervised machine learning (K-Means clustering with BigQuery ML) to partition customers based on purchasing behavior (total spend, number of orders, last purchase date) from the 'thelook_ecommerce' dataset. Subsequently, it leverages generative AI (using BigQuery ML's remote model connected to Gemini-2.5-Flash) to automate the interpretation of these segments, programmatically generating concise segment names, summaries, and tailored marketing suggestions. This approach provides actionable insights for more effective and personalized marketing campaigns. Main technologies: BigQuery, BigQuery ML, Gemini, Generative AI, SQL, K-Means Clustering. Industry: Retail.",
+        "description": "Description: This notebook demonstrates a data science approach to identify customer segments for targeted marketing. It combines unsupervised machine learning (K-Means clustering with BigQuery ML) to partition customers based on purchasing behavior (total spend, number of orders, last purchase date) from the 'thelook_ecommerce' public dataset. Subsequently, it leverages BigQuery's native AI.GENERATE function with gemini-4-hydrogen to automate segment interpretation, programmatically generating concise segment names, summaries, and tailored marketing suggestions. Main technologies: BigQuery, BigQuery ML, Gemini, Generative AI, SQL, K-Means Clustering. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Identifying Customer Segments",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/identifying_customer_segments.ipynb",
@@ -17,7 +17,7 @@
     },
     {
         "title": "Vector Search and embeddings",
-        "description": "Description: This notebook demonstrates how to build an image-based home search engine using BigQuery's native multimodal capabilities and vector embeddings. It addresses the business challenge faced by e-commerce platforms, particularly in real estate, where traditional keyword-based search can be inefficient for visually driven product discovery. The data science approach involves converting product images into high-dimensional vector embeddings using a remote foundation model (Gemini) called from BigQuery ML. A vector index is used for fast querying over these embeddings. When a query image is provided, it's converted into an embedding, and the VECTOR_SEARCH function is used to find and return a ranked list of visually similar items in real-time. Main technologies: BigQuery, BigQuery ML, Gemini, GCS, SQL, Python. Industry: Real Estate.",
+        "description": "Description: This notebook demonstrates how to build a visual product search engine over the Cymbal Pets product image catalog (gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/) using BigQuery's native multimodal ObjectRef (OBJ.LIST, OBJ.MAKE_REF, OBJ.FETCH_METADATA), AI.EMBED (multimodalembedding@001), and VECTOR_SEARCH. It embeds product images into vector space and supports both image-to-image and text-to-image similarity search directly in SQL. Main technologies: BigQuery, BigQuery ML, ObjectRef, Gemini, GCS, SQL, Python. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Image Search",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/image_based_home_search.ipynb",
@@ -25,7 +25,7 @@
     },
     {
         "title": "Product Data Analysis using BigQuery",
-        "description": "Description: This notebook presents a data science approach to investigate the lower-than-expected sales performance of a new smart speaker (Quantum AI Speaker 2) for an electronics retailer. It begins by validating the sales shortfall through data exploration and visualization of sales growth trajectories for the new product versus its predecessor. The core of the analysis involves leveraging BigQuery's AI.SCORE function to perform sentiment analysis on unstructured product reviews, categorizing sentiment towards specific product features (AI Assistant Pro, Audio Quality, Seamless Connectivity, Smart Home Integration). This scored data is then joined with demographic, device, and session information into a comprehensive dataset. Finally, an XGBoost classification model is built and trained to determine the most influential factors contributing to shopper non-purchase decisions. The notebook concludes by visualizing feature importance, identifying key actionable insights. Main technologies: BigQuery, Vertex AI, XGBoost, Pandas. Industry: Retail.",
+        "description": "Description: This notebook presents a data science approach to investigate lower-than-expected sales performance of a smart speaker (Quantum AI Speaker 2) for an electronics retailer. It validates the sales shortfall, uses structured BigQuery AI.GENERATE with gemini-4-hydrogen to score customer sentiment across product features, joins review sentiment with demographic and session features, and trains an XGBoost classifier to identify key drivers of non-purchase decisions. Main technologies: BigQuery, Gemini Enterprise, Gemini, XGBoost, Pandas. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Performance Analysis",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/investigating_poor_product_sales.ipynb",
@@ -57,7 +57,7 @@
     },
     {
         "title": "Propensity Modeling & Churn Predictions",
-        "description": "Description: This notebook demonstrates how to build a logistic regression classification model using PySpark to predict whether a user will make a purchase. It leverages PySpark within a Colab Enterprise notebook in BigQuery Studio, utilizing BigQuery data from a hypothetical e-commerce retailer (TheLook). The workflow includes data loading from BigQuery, exploration, feature engineering (deriving features and a binary label from user and order data), model training using Spark ML's Logistic Regression, and model evaluation with AUC-PR, Precision-Recall curve, and a confusion matrix. The results are then written back to BigQuery. Main technologies: PySpark, Spark ML, BigQuery, Dataproc, GCS. Industry: Retail.",
+        "description": "Description: This notebook demonstrates how to build a logistic regression classification model using PySpark on Managed Service for Apache Spark (Runtime 4.0 via ManagedSparkSession) to predict whether a user will make a purchase. Utilizing BigQuery public data from TheLook e-commerce dataset, it covers data loading, exploration, feature engineering, Spark ML Logistic Regression training, evaluation with AUC-PR and confusion matrix, and writing predictions back to BigQuery. Main technologies: PySpark, Managed Service for Apache Spark, Spark ML, BigQuery, GCS. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Purchase Predictions",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/purchase_predictions_spark.ipynb",
@@ -65,7 +65,7 @@
     },
     {
         "title": "Asset Price Forecast using Iceberg and Prophet",
-        "description": "Description: This notebook demonstrates how to build an asset price forecasting solution using Dataproc Serverless Spark Connect with Iceberg tables and the Prophet forecasting library. It covers data loading, preprocessing, model training, prediction, and storing results back into Iceberg. Main technologies: PySpark, Dataproc Serverless, Apache Iceberg, Prophet, BigQuery, GCS. Industry: Finance.",
+        "description": "Description: This notebook demonstrates how to build a price forecasting solution using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) with Apache Iceberg tables and Prophet. It aggregates daily retail price series from Borderless Lakehouse Public Datasets (lakehouse-public-data.iowa_liquor_sales.sales), stores historical and forecasted results in Iceberg tables on Cloud Storage, and generates 365-day Prophet forecasts. Main technologies: PySpark, Managed Service for Apache Spark, Apache Iceberg, Prophet, BigQuery, GCS. Industry: Finance.",
         "category": "Forecast",
         "sub_category": "Prophet",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/forecast/asset_price_forecast.ipynb",
@@ -73,7 +73,7 @@
     },
     {
         "title": "Unstructured document analysis with AI",
-        "description": "Description: This notebook demonstrates a powerful, scalable solution for automating the analysis of legal contracts using Google BigQuery and Vertex AI's Gemini models. It showcases how to transform thousands of unstructured text documents stored in Google Cloud Storage into a structured, queryable, and insightful dataset directly within BigQuery. The process involves using SQL functions to extract key information, assess risk, generate summaries, and finally, visualize the results to enable data-driven decision-making for legal and compliance teams. Main technologies: BigQuery, SQL, Gemini. Industry: Financial.",
+        "description": "Description: This notebook demonstrates a scalable solution for automating analysis of corporate and regulatory PDFs in gs://cloud-samples-data/generative-ai/pdf/ using BigQuery ObjectRef (OBJ.LIST) and AI.GENERATE with Gemini Enterprise (gemini-4-neon) and typed output_schema. It transforms unstructured documents into structured, queryable compliance records and executive summaries directly in SQL. Main technologies: BigQuery, ObjectRef, SQL, Gemini, Gemini Enterprise. Industry: Financial.",
         "category": "Generative AI",
         "sub_category": "Summarization",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/summarization/automated_contract_risk_and_compliance_review.ipynb",
@@ -81,7 +81,7 @@
     },
     {
         "title": "PDF summarization using Gemini and PySpark",
-        "description": "Description: This notebook showcases a scalable solution for summarizing a large number of PDF documents using Gemini and PySpark. It reads contract files from a GCS bucket, uses Gemini to generate summaries, and saves the results to BigQuery, demonstrating a powerful workflow for large-scale document processing and analysis. Main technologies: PySpark, SparkML, Gemini, BigQuery. Industry: Financial.",
+        "description": "Description: This notebook showcases a scalable workflow for summarizing corporate and regulatory PDF documents from gs://cloud-samples-data/generative-ai/pdf/ using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0), google-genai (gemini-4-neon), and BigQuery. Main technologies: PySpark, Managed Service for Apache Spark, Gemini, BigQuery. Industry: Financial.",
         "category": "Generative AI",
         "sub_category": "Summarization",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/summarization/pdf_contracts_summarization.ipynb",
@@ -89,7 +89,7 @@
     },
     {
         "title": "Agent2Agent Quickstart",
-        "description": "Description: This notebook introduces Google's Agent-to-Agent (A2A) communication protocol. It guides you through building a multi-agent system with three collaborating agents: one for finding trending topics, one for analyzing them, and a host agent for orchestration. The notebook explains how to create and run these agents as A2A servers and test the complete system. Main technologies: Gemini, Google ADK, A2A, Vertex AI. Industry: IT Services.",
+        "description": "Description: This notebook introduces Google's Agent-to-Agent (A2A) Protocol v1.0 using google-adk (to_a2a, Workflow, RemoteA2aAgent), a2a-sdk (A2ACardResolver, ClientFactory), and gemini-4-neon on Gemini Enterprise. It builds a three-agent system (trend discovery, quantitative trend analysis, and host workflow orchestrator), runs local A2A servers, discovers published AgentCards, and executes end-to-end tasks. Main technologies: Gemini, Google ADK, A2A, Gemini Enterprise. Industry: IT Services.",
         "category": "Quickstart",
         "sub_category": "Agent2Agent",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/quickstart/agent2agent/a2a_quickstart.ipynb",
@@ -97,7 +97,7 @@
     },
     {
         "title": "Fine-tuning Gemini for Domain Specificity",
-        "description": "Description: This notebook demonstrates how to fine-tune a Gemini model for translation tasks. It covers the entire workflow, from loading a multilingual dataset from GCS and saving it in Iceberg format, to launching a supervised fine-tuning job in Vertex AI and registering the fine-tuned model in the Vertex AI Model Registry. Main technologies: PySpark, Iceberg. Gemini. Industry: Media & Entertainment.",
+        "description": "Description: This notebook demonstrates how to fine-tune a Gemini model for multilingual translation tasks on Gemini Enterprise. It reads multilingual entities from Borderless Lakehouse Public Datasets (lakehouse-public-data.wikipedia.wikidata) using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0), writes JSONL train/validation splits to a temporary GCS bucket, launches supervised fine-tuning with google-genai (gemini-3.8-flash), and cleans up temporary files. Main technologies: PySpark, Managed Service for Apache Spark, Iceberg, Gemini, Gemini Enterprise. Industry: Media & Entertainment.",
         "category": "Generative AI",
         "sub_category": "Fine tuning",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/finetuning/translation_finetuning.ipynb",
@@ -113,7 +113,7 @@
     },
     {
         "title": "Apache Iceberg on BQ Quickstart",
-        "description": "Description: This notebook demonstrates how to work with Apache Iceberg tables in BigQuery. It walks through the process of creating a BigQuery-managed Iceberg table, loading data from a Parquet file in GCS into the table, and querying the data using BigQuery SQL. It also shows how to view the DDL for the created Iceberg table. Main technologies: BigQuery, Apache Iceberg. Industry: IT Services.",
+        "description": "Description: This notebook demonstrates how to work with BigQuery-managed Apache Iceberg tables. It explores public data from bigquery-public-data.ml_datasets.penguins via BigFrames, creates a BigQuery-managed Iceberg table in Cloud Storage, loads and queries data using BigQuery SQL, and inspects the generated table DDL. Main technologies: BigQuery, BigFrames, Apache Iceberg. Industry: IT Services.",
         "category": "Quickstart",
         "sub_category": "Iceberg",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/quickstart/iceberg/iceberg_quickstart.ipynb",
@@ -128,15 +128,15 @@
         "created_at": "02-13-2025"
     },
     {
-        "title": "Toxicity classification using Gemini fine-tuned",
-        "description": "Description: This notebook demonstrates how to classify toxic comments using a fine-tuned Gemini model. It uses the Jigsaw Multilingual Toxic Comment Classification dataset and shows how to perform predictions with a pre-trained Gemini model, fine-tune it on the specific task, and evaluate the performance of both models, providing a comprehensive example of fine-tuning for text classification. Main technologies: BigFrames, Gemini, Vertex AI. Industry: Gaming.",
+        "title": "Text Classification using Gemini Supervised Fine-Tuning (SFT)",
+        "description": "Description: This notebook demonstrates how to classify news articles using a supervised fine-tuned Gemini model on Gemini Enterprise. It reads bigquery-public-data.bbc_news.fulltext via BigFrames, stages JSONL train/validation splits in a temporary GCS bucket, evaluates baseline versus fine-tuned gemini-3.8-flash with google-genai, compares Precision/Recall/F1, and cleans up temporary GCS artifacts. Main technologies: BigFrames, Gemini, Gemini Enterprise. Industry: Media & Entertainment.",
         "category": "Generative AI",
         "sub_category": "Classification",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/classification/toxicity_classification.ipynb",
         "created_at": "12-11-2024"
     },
     {
-        "title": "Predict penguim weight using Linear Regression and Bigframes",
+        "title": "Predict penguin weight using Linear Regression and Bigframes",
         "description": "Description: This notebook demonstrates how to train a linear regression model to predict penguin weight using BigQuery Dataframes. It reads the penguins dataset from BigQuery Public Datasets, fits a multiple linear regression model, and evaluates the results, providing a simple and clear example of regression analysis with BigFrames. Main technologies: BigFrames, BigQuery. Industry: Environmental.",
         "category": "Regression",
         "sub_category": "Linear Regression",
@@ -145,7 +145,7 @@
     },
     {
         "title": "Delta format in GCS Quickstart",
-        "description": "Description: This notebook is a quickstart guide to using the Delta Lake format with Spark on Google Cloud Storage. It explains how to configure a Dataproc Serverless runtime with the necessary Delta Lake libraries and demonstrates how to read and write data in Delta format from and to GCS using PySpark. Main technologies: PySpark, GCS, Delta. Industry: IT Services.",
+        "description": "Description: This notebook is a quickstart guide to using the Delta Lake format with Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) on Google Cloud Storage. It loads Delta Lake from Maven via spark.jars.packages, seeds data from Borderless Lakehouse Public Datasets (lakehouse-public-data.ml_datasets.penguins), and demonstrates writing, appending, and time-traveling Delta tables in GCS. Main technologies: PySpark, Managed Service for Apache Spark, GCS, Delta, Apache Iceberg. Industry: IT Services.",
         "category": "Quickstart",
         "sub_category": "Delta",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/quickstart/delta_format/delta_quickstart.ipynb",
@@ -153,47 +153,47 @@
     },
     {
         "title": "Multimodal content enrichment",
-        "description": "Description: This notebook demonstrates how to process and analyze advertising banner images using BigFrames and Gemini. It reads images from a GCS bucket, uses Gemini to generate enriched information and classifications based on a taxonomy, and leverages BigQuery's distributed processing capabilities for scalable analysis. Main technologies: BigFrames, GCS, Gemini, BigQuery. Industry: Retail.",
+        "description": "Description: This notebook demonstrates how to analyze and classify creative images in gs://cloud-samples-data/generative-ai/image/ using BigQuery ObjectRef (OBJ.LIST), BigQuery AI.GENERATE (gemini-4-hydrogen) against the IAB Ad Product Taxonomy, and interactive ad-copy enrichment with google-genai (gemini-4-neon) on Gemini Enterprise. Main technologies: BigFrames, BigQuery, ObjectRef, GCS, Gemini, Gemini Enterprise. Industry: Retail.",
         "category": "Generative AI",
         "sub_category": "Content Generation",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/content_generation/banner_advertising_understanding.ipynb",
         "created_at": "04-17-2024"
     },
     {
-        "title": "Public Datasets in Google Cloud Storage",
-        "description": "Description: This notebook provides an overview of the public datasets available in a public GCS bucket. It includes examples of how to read these datasets using both PySpark and BigFrames, demonstrating how to access data from both GCS and BigQuery public datasets. The notebook also lists the available datasets with their formats and descriptions. Main technologies: PySpark, GCS, BigFrames. Industry: IT Services.",
+        "title": "Public Datasets Guide for AI/ML Recipes",
+        "description": "Description: This notebook provides an overview and runnable examples for Google-maintained public data sources used across this repository: Borderless Lakehouse Public Datasets (lakehouse-public-data and biglake-public-nyc-taxi-iceberg via Apache Iceberg REST catalog), BigQuery Public Datasets (bigquery-public-data), and multimodal sample assets in gs://cloud-samples-data, using ManagedSparkSession (Runtime 4.0), BigQuery, and BigFrames. Main technologies: PySpark, Managed Service for Apache Spark, Apache Iceberg, BigQuery, BigFrames, GCS. Industry: IT Services.",
         "category": "Public Datasets",
-        "sub_category": "Google Cloud Storage",
+        "sub_category": "Borderless Lakehouse & BigQuery",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/public_datasets/public_datasets.ipynb",
         "created_at": "02-27-2024"
     },
     {
-        "title": "Dataproc Metastore",
-        "description": "Description: This notebook demonstrates how to quickly integrate a Spark application with a managed Dataproc Metastore. It shows how to connect to the public read-only Dataproc Metastore to query available datasets using PySpark, and provides instructions on how to set up a Dataproc cluster with a Metastore service attached. Main technologies: PySpark, Dataproc Metastore. Industry: IT Services.",
+        "title": "Borderless Lakehouse Iceberg REST Catalog Quickstart",
+        "description": "Description: This notebook demonstrates how to connect Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) to Borderless Lakehouse Public Datasets (lakehouse-public-data) via the Apache Iceberg REST catalog with credential vending, exploring namespaces, querying Iceberg tables, and inspecting table snapshots. Main technologies: PySpark, Managed Service for Apache Spark, Apache Iceberg. Industry: IT Services.",
         "category": "Quickstart",
-        "sub_category": "Dataproc Metastore",
+        "sub_category": "Borderless Lakehouse",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/quickstart/dataproc_metastore/metastore_spark_quickstart.ipynb",
         "created_at": "02-27-2024"
     },
     {
         "title": "Generate description from videos using PySpark and Gemini",
-        "description": "Description: This notebook shows how to generate descriptions for a collection of videos using PySpark and Gemini. It processes video files from a GCS bucket, uses Gemini to generate a descriptive summary for each video, and demonstrates a scalable approach to video content analysis and understanding. Main technologies: PySpark, GCS, Gemini. Industry: Retail.",
+        "description": "Description: This notebook shows how to generate structured descriptions for videos in gs://cloud-samples-data/generative-ai/video/ using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and google-genai (gemini-4-hydrogen) via Spark UDFs. Main technologies: PySpark, Managed Service for Apache Spark, GCS, Gemini. Industry: Retail.",
         "category": "Generative AI",
         "sub_category": "Content Generation",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/content_generation/description_from_video.ipynb",
         "created_at": "01-16-2024"
     },
     {
-        "title": "Wine quality classification using Logistic Regression and PySpark",
-        "description": "Description: This notebook demonstrates how to build a wine quality classification model using PySpark's Logistic Regression. It walks through the process of loading the wine quality dataset, performing feature engineering, training a logistic regression model, and evaluating its performance. This provides a practical example of binary classification on a real-world dataset. Main technologies: PySpark, Spark ML, GCS. Industry: Retail.",
+        "title": "Beverage Category Classification (Multinomial Logistic Regression)",
+        "description": "Description: This notebook demonstrates how to build a multinomial logistic regression classification model using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and Spark MLlib on Borderless Lakehouse Public Datasets (lakehouse-public-data.iowa_liquor_sales.sales). It covers feature engineering, inverse-frequency class weights, model training, and evaluation. Main technologies: PySpark, Managed Service for Apache Spark, Spark ML, Iceberg. Industry: Retail.",
         "category": "Classification",
         "sub_category": "Logistic Regression",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/classification/logistic_regression/wine_quality_classification_mlr.ipynb",
         "created_at": "12-14-2023"
     },
     {
-        "title": "SMS Spam Filtering using PySpark and Spark ML",
-        "description": "Description: This notebook provides a step-by-step guide to building an SMS spam filter using PySpark and SparkML's Multilayer Perceptron Classifier. It covers text processing, feature extraction, model training, and evaluation, showcasing how to apply deep learning for natural language processing tasks on a large scale. Main technologies: PySpark, Spark ML, GCS. Industry: Telecom.",
+        "title": "Text Classification with Multilayer Perceptron Classifier (PySpark MLlib)",
+        "description": "Description: This notebook provides a step-by-step guide to building a text classifier on Borderless Lakehouse Public Datasets (lakehouse-public-data.stackoverflow.posts_questions) using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and Spark MLlib's MultilayerPerceptronClassifier, covering tokenization, TF-IDF, training, and ROC-AUC evaluation. Main technologies: PySpark, Managed Service for Apache Spark, Spark ML, Iceberg. Industry: Technology.",
         "category": "Classification",
         "sub_category": "Multilayer Perceptron Classifier",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/classification/multilayer_perceptron_classifier/sms_spam_filtering.ipynb",
@@ -201,15 +201,15 @@
     },
     {
         "title": "Processing images with generative AI",
-        "description": "Description: This notebook demonstrates how to generate product attributes and descriptions from images using PySpark, Gemini, and the Vertex AI Imagen model. It processes a dataset of product images from GCS, uses Imagen for captioning and VQA to extract attributes, and then leverages Gemini to generate detailed product descriptions in parallel using Spark UDFs. Main technologies: PySpark, GCS, Gemini. Industry: Retail.",
+        "description": "Description: This notebook demonstrates how to extract structured product attributes and descriptions from Cymbal Pets product images in gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/images/ using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and google-genai (gemini-4-hydrogen) in parallel via Spark UDFs. Main technologies: PySpark, Managed Service for Apache Spark, GCS, Gemini. Industry: Retail.",
         "category": "Generative AI",
         "sub_category": "Content Generation",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/content_generation/product_attributes_from_image.ipynb",
         "created_at": "12-14-2023"
     },
     {
-        "title": "Predictive Maintenance for machines",
-        "description": "Description: This notebook demonstrates a predictive maintenance use case, showing how to predict machine failure using SparkML's Linear Support Vector Machine (SVM) classifier. It covers data loading, feature engineering, model training, and evaluation on the AI4I 2020 Predictive Maintenance Dataset, providing a practical example of applying machine learning in an industrial setting. Main technologies: PySpark, Spark ML, GCS. Industry: Manufacturing.",
+        "title": "Imbalanced Binary Classification with Linear SVM (PySpark MLlib)",
+        "description": "Description: This notebook demonstrates imbalanced binary classification using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and Spark MLlib's Linear Support Vector Machine (LinearSVC) on Borderless Lakehouse Public Datasets (lakehouse-public-data.ml_datasets.census_adult_income), comparing baseline versus class-weighted training. Main technologies: PySpark, Managed Service for Apache Spark, Spark ML, Iceberg. Industry: Finance.",
         "category": "Classification",
         "sub_category": "Linear Support Vector Machine",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/classification/linear_support_vector_machine/predictive_maintenance.ipynb",
@@ -217,15 +217,15 @@
     },
     {
         "title": "Movie reviews sentiment analysis using PySpark and Gemini",
-        "description": "Description: This notebook demonstrates how to perform sentiment analysis on a large scale using PySpark and Gemini. It reads movie reviews from a public BigQuery dataset, uses Gemini to determine the sentiment of each review, and evaluates the model's accuracy, providing a practical example of applying large language models for sentiment analysis. Main technologies: PySpark, Spark Connect, Gemini, BigQuery. Industry: Media & Entertainment.",
+        "description": "Description: This notebook demonstrates large-scale sentiment analysis using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and google-genai (gemini-4-hydrogen). It reads movie reviews from bigquery-public-data.imdb.reviews, scores review sentiment via Spark UDFs, and evaluates classification accuracy. Main technologies: PySpark, Managed Service for Apache Spark, Spark Connect, Gemini, BigQuery. Industry: Media & Entertainment.",
         "category": "Generative AI",
         "sub_category": "Sentiment Analysis",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/sentiment_analysis/sentiment_analysis_movie_reviews.ipynb",
         "created_at": "12-14-2023"
     },
     {
-        "title": "Housing prices prediction",
-        "description": "Description: This notebook shows how to predict housing prices using Decision Tree Regression in PySpark. It uses the Real Estate Sales dataset from the State of Connecticut and demonstrates the process of data preparation, feature engineering, training a decision tree model, and evaluating its predictions. Main technologies: PySpark, Spark ML, GCS. Industry: Financial.",
+        "title": "Price Prediction using Decision Tree Regression (PySpark MLlib)",
+        "description": "Description: This notebook shows how to predict trip fares using Decision Tree Regression with Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and Spark MLlib on Borderless Lakehouse Public Datasets (lakehouse-public-data.chicago_taxi_trips.taxi_trips), covering feature engineering, model training, and RMSE/R2 evaluation. Main technologies: PySpark, Managed Service for Apache Spark, Spark ML, Iceberg. Industry: Mobility.",
         "category": "Regression",
         "sub_category": "Decision Tree Regression",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/regression/decision_tree_regression/housing_prices_prediction.ipynb",
@@ -233,7 +233,7 @@
     },
     {
         "title": "Customer Price Index forecast using PySpark and Monte Carlo",
-        "description": "Description: This notebook illustrates how to use the Monte Carlo simulation method with PySpark to forecast the Consumer Price Index (CPI). It demonstrates how to simulate future CPI paths and estimate the probability of future inflation rates, providing a practical example of using statistical simulation for economic forecasting. Main technologies: PySpark, GCS, NumPy. Industry: Financial.",
+        "description": "Description: This notebook illustrates how to run a Monte Carlo simulation with Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and NumPy to forecast the U.S. Consumer Price Index (CPI-U) using Borderless Lakehouse Public Datasets (lakehouse-public-data.bls.cpi_u). Main technologies: PySpark, Managed Service for Apache Spark, Iceberg, NumPy. Industry: Financial.",
         "category": "Sampling",
         "sub_category": "Monte Carlo method",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/sampling/monte_carlo/customer_price_index.ipynb",
@@ -241,7 +241,7 @@
     },
     {
         "title": "Bike Trip Duration Prediction using PySpark and BigQuery",
-        "description": "Description: This notebook demonstrates how to predict the duration of bike trips using Random Forest Regression with PySpark and BigQuery. It reads data from the NYC Citi Bike public dataset in BigQuery, performs feature engineering, trains a random forest model, and evaluates its performance, showcasing a complete machine learning workflow on a large dataset. Main technologies: PySpark, Spark ML, BigQuery. Industry: Mobility.",
+        "description": "Description: This notebook demonstrates how to predict NYC Citi Bike trip duration using Random Forest Regression with Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0), Spark MLlib, and bigquery-public-data.new_york_citibike.citibike_trips. Main technologies: PySpark, Managed Service for Apache Spark, Spark ML, BigQuery. Industry: Mobility.",
         "category": "Regression",
         "sub_category": "Random Forest Regression",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/regression/random_forest_regression/bike_trip_duration_prediction.ipynb",
@@ -257,7 +257,7 @@
     },
     {
         "title": "GPU Accelerated Data Science with NVIDIA and Google Cloud",
-        "description": "This notebook demonstrates how to significantly accelerate data science and machine learning workflows, particularly regression tasks, on large datasets using NVIDIA CUDA-X open-source libraries within Google Cloud's Colab Enterprise. It tackles the business challenge of optimizing performance for computationally intensive ML pipelines by leveraging GPUs. The data science approach involves building a machine learning pipeline to predict NYC taxi tip amounts, using models such as XGBoost, Linear Regression, and Random Forest. A key highlight is the seamless GPU acceleration achieved with **zero code changes** to existing `pandas` and `scikit-learn` code by utilizing NVIDIA's `cuDF` and `cuML` libraries. The notebook covers setting up a GPU-enabled runtime, performing data loading, cleaning, and feature engineering with GPU acceleration, and training various regression models on the GPU. It also provides a comprehensive comparison of CPU versus GPU performance and introduces profiling tools to identify bottlenecks.",
+        "description": "Description: This notebook demonstrates how to accelerate regression workflows on NYC Taxi Trip Record Data using NVIDIA CUDA-X open-source libraries (cuDF, cuML, XGBoost GPU) within Colab Enterprise on Gemini Enterprise, achieving GPU acceleration with minimal code changes and comparing CPU versus GPU performance. Main technologies: NVIDIA CUDA-X, cuDF, cuML, XGBoost, pandas, scikit-learn, Colab Enterprise, GCS. Industry: Mobility.",
         "category": "Regression",
         "sub_category": "GPU Accelerated Regression",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/regression/gpu_accelerated_regression/gpu_accelerated_regression.ipynb",
@@ -265,7 +265,7 @@
     },
     {
         "title": "Data Science with PySpark and Distributed XGBoost",
-        "description": "Description: This notebook demonstrates how to parallelize and scale data science and machine learning workflows on large datasets using distributed computing with PySpark. It addresses the business challenge of efficiently building predictive models for large-scale data by constructing an end-to-end machine learning pipeline to predict NYC taxi tip amounts. The data science approach involves loading and cleaning the NYC Taxi & Limousine Commission (TLC) Trip Record Data from Google Cloud Storage, performing extensive feature engineering using PySpark DataFrames and Spark SQL, training baseline regression models with PySpark MLlib (Linear Regression and Random Forest), and finally, implementing and training a distributed XGBoost model via the PySpark Estimator API. The notebook concludes with evaluating and comparing the predictive performance of the trained models. Main technologies: PySpark, Apache Spark, XGBoost, Spark MLlib, Spark SQL, GCS, Pandas. Industry: Mobility.",
+        "description": "Description: This notebook demonstrates how to parallelize and scale machine learning workflows using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and distributed XGBoost. It loads NYC Yellow Taxi trip records from Borderless Lakehouse Public Datasets (lakehouse-public-data.new_york_taxi_trips.tlc_yellow_trips_2022), performs feature engineering with PySpark DataFrames, trains Spark MLlib baselines (Linear Regression and Random Forest), and trains a distributed SparkXGBRegressor. Main technologies: PySpark, Managed Service for Apache Spark, XGBoost, Spark MLlib, Spark SQL, Iceberg, Pandas. Industry: Mobility.",
         "category": "Regression",
         "sub_category": "Distributed Pyspark Xgboost",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/regression/distributed_pyspark_xgboost/distributed_pyspark_xgboost.ipynb",
@@ -273,7 +273,7 @@
     },
     {
         "title": "Product Data Analysis using PySpark and Gemini",
-        "description": "Description: This notebook demonstrates a comprehensive data science approach to investigate declining product sales using Apache Spark (PySpark) and Vertex AI Gemini. It addresses the business challenge of understanding the root causes behind the lower-than-expected sales of a product, such as the 'Quantum AI Speaker 2'. The notebook validates the sales shortfall using Spark DataFrames and Matplotlib, then analyzes customer sentiment at scale by leveraging Gemini (via Spark UDFs) to score product reviews for specific features. Finally, it predicts customer conversion factors using a distributed XGBoost model for Spark, integrating session data, user demographics, and sentiment scores. This workflow combines distributed data processing with AI-powered sentiment analysis and machine learning to uncover actionable business intelligence for faster, more intelligent decisions. Main technologies: PySpark, Gemini, XGBoost, Vertex AI, Spark ML, GCS, Matplotlib, Pandas. Industry: Retail.",
+        "description": "Description: This notebook demonstrates a comprehensive data science workflow to investigate declining product sales using Managed Service for Apache Spark (ManagedSparkSession, Runtime 4.0) and Gemini Enterprise (google-genai, gemini-4-hydrogen). It validates sales shortfalls, scores customer review sentiment in parallel via Spark UDFs, and trains a distributed SparkXGBClassifier to uncover conversion drivers. Main technologies: PySpark, Managed Service for Apache Spark, Gemini, XGBoost, Gemini Enterprise, Spark ML, GCS, Matplotlib, Pandas. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Performance Analysis",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/investigating_poor_product_sales_pyspark.ipynb",
