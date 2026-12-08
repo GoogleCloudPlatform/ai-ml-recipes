@@ -125,7 +125,13 @@ def validate_notebook_ast(nb: nbformat.NotebookNode) -> List[str]:
             continue
 
         try:
-            ast.parse(cleaned)
+            # Support Jupyter/IPython top-level `await` while validating full Python syntax.
+            compile(
+                cleaned,
+                "<cell>",
+                "exec",
+                flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT,
+            )
         except SyntaxError as exc:
             line_info = f" line {exc.lineno}" if exc.lineno else ""
             errors.append(f"code cell [{cell_idx}]{line_info}: SyntaxError: {exc.msg}")
