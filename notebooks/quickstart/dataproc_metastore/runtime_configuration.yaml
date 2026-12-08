@@ -1,22 +1,11 @@
 environmentConfig:
   executionConfig:
     subnetworkUri: projects/<YOUR_GCP_PROJECT>/regions/<YOUR_REGION>/subnetworks/<YOUR_SUBNET>
-jupyterSession:
-  kernel: PYTHON
-  displayName: Borderless Lakehouse Iceberg Runtime
+sparkConnectSession: {}
 labels:
   purpose: lakehouse-quickstart
+# Runtime 4.0 automatically configures the `lakehouse-public-data`, `default_catalog`,
+# and `bigquery` catalogs out of the box (no manual Iceberg properties required).
 runtimeConfig:
-  properties:
-    spark.sql.extensions: org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions
-    spark.sql.defaultCatalog: lakehouse-public-data
-    spark.sql.catalog.lakehouse-public-data: org.apache.iceberg.spark.SparkCatalog
-    spark.sql.catalog.lakehouse-public-data.type: rest
-    spark.sql.catalog.lakehouse-public-data.uri: https://biglake.googleapis.com/iceberg/v1/restcatalog
-    spark.sql.catalog.lakehouse-public-data.warehouse: gs://lakehouse-public-data
-    spark.sql.catalog.lakehouse-public-data.io-impl: org.apache.iceberg.gcp.gcs.GCSFileIO
-    spark.sql.catalog.lakehouse-public-data.rest.auth.type: org.apache.iceberg.gcp.auth.GoogleAuthManager
-    spark.sql.catalog.lakehouse-public-data.header.X-Iceberg-Access-Delegation: vended-credentials
-    spark.sql.catalog.lakehouse-public-data.header.x-goog-user-project: "<YOUR_GCP_PROJECT>"
   version: '4.0'
 description: Borderless Lakehouse Iceberg REST Catalog Managed Service for Apache Spark Runtime
