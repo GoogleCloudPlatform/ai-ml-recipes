@@ -1,7 +1,7 @@
 [
     {
         "title": "Customer Segmentation",
-        "description": "Description: This notebook demonstrates a data science approach to identify customer segments for targeted marketing. It addresses the business challenge of optimizing marketing budget allocation and maximizing ROI by moving beyond one-size-fits-all strategies. The notebook combines unsupervised machine learning (K-Means clustering with BigQuery ML) to partition customers based on purchasing behavior (total spend, number of orders, last purchase date) from the 'thelook_ecommerce' dataset. Subsequently, it leverages generative AI (using BigQuery ML's remote model connected to Gemini-2.5-Flash) to automate the interpretation of these segments, programmatically generating concise segment names, summaries, and tailored marketing suggestions. This approach provides actionable insights for more effective and personalized marketing campaigns. Main technologies: BigQuery, BigQuery ML, Gemini, Generative AI, SQL, K-Means Clustering. Industry: Retail.",
+        "description": "Description: This notebook demonstrates a data science approach to identify customer segments for targeted marketing. It combines unsupervised machine learning (K-Means clustering with BigQuery ML) to partition customers based on purchasing behavior (total spend, number of orders, last purchase date) from the 'thelook_ecommerce' public dataset. Subsequently, it leverages BigQuery's native AI.GENERATE function with gemini-4-hydrogen to automate segment interpretation, programmatically generating concise segment names, summaries, and tailored marketing suggestions. Main technologies: BigQuery, BigQuery ML, Gemini, Generative AI, SQL, K-Means Clustering. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Identifying Customer Segments",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/identifying_customer_segments.ipynb",
@@ -9,7 +9,7 @@
     },
     {
         "title": "Vector Search and embeddings",
-        "description": "Description: This notebook demonstrates how to build an image-based home search engine using BigQuery's native multimodal capabilities and vector embeddings. It addresses the business challenge faced by e-commerce platforms, particularly in real estate, where traditional keyword-based search can be inefficient for visually driven product discovery. The data science approach involves converting product images into high-dimensional vector embeddings using a remote foundation model (Gemini) called from BigQuery ML. A vector index is used for fast querying over these embeddings. When a query image is provided, it's converted into an embedding, and the VECTOR_SEARCH function is used to find and return a ranked list of visually similar items in real-time. Main technologies: BigQuery, BigQuery ML, Gemini, GCS, SQL, Python. Industry: Real Estate.",
+        "description": "Description: This notebook demonstrates how to build a visual product search engine over the Cymbal Pets product image catalog (gs://cloud-samples-data/bigquery/tutorials/cymbal-pets/) using BigQuery's native multimodal ObjectRef (OBJ.LIST, OBJ.MAKE_REF, OBJ.FETCH_METADATA), AI.EMBED (multimodalembedding@001), and VECTOR_SEARCH. It embeds product images into vector space and supports both image-to-image and text-to-image similarity search directly in SQL. Main technologies: BigQuery, BigQuery ML, ObjectRef, Gemini, GCS, SQL, Python. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Image Search",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/image_based_home_search.ipynb",
@@ -17,7 +17,7 @@
     },
     {
         "title": "Product Data Analysis using BigQuery",
-        "description": "Description: This notebook presents a data science approach to investigate the lower-than-expected sales performance of a new smart speaker (Quantum AI Speaker 2) for an electronics retailer. It begins by validating the sales shortfall through data exploration and visualization of sales growth trajectories for the new product versus its predecessor. The core of the analysis involves leveraging BigQuery's AI.SCORE function to perform sentiment analysis on unstructured product reviews, categorizing sentiment towards specific product features (AI Assistant Pro, Audio Quality, Seamless Connectivity, Smart Home Integration). This scored data is then joined with demographic, device, and session information into a comprehensive dataset. Finally, an XGBoost classification model is built and trained to determine the most influential factors contributing to shopper non-purchase decisions. The notebook concludes by visualizing feature importance, identifying key actionable insights. Main technologies: BigQuery, Vertex AI, XGBoost, Pandas. Industry: Retail.",
+        "description": "Description: This notebook presents a data science approach to investigate lower-than-expected sales performance of a smart speaker (Quantum AI Speaker 2) for an electronics retailer. It validates the sales shortfall, uses structured BigQuery AI.GENERATE with gemini-4-hydrogen to score customer sentiment across product features, joins review sentiment with demographic and session features, and trains an XGBoost classifier to identify key drivers of non-purchase decisions. Main technologies: BigQuery, Gemini Enterprise, Gemini, XGBoost, Pandas. Industry: Retail.",
         "category": "Analytics",
         "sub_category": "Performance Analysis",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/analytics/investigating_poor_product_sales.ipynb",
@@ -32,16 +32,16 @@
         "created_at": "08-28-2025"
     },
     {
-        "title": "Time Series Forecast",
-        "description": "Description: This notebook demonstrates how to perform scalable and granular demand forecasting directly in BigQuery. It uses the public Iowa Liquor Sales dataset to compare two distinct time series forecasting approaches: training an ARIMA model with BigQuery ML and generating zero-shot predictions using the TimesFM foundation model. The tutorial covers data preparation, model training (for ARIMA), direct forecasting (for TimesFM), and scaling from a single time series to multiple series, finally visualizing and comparing the forecasts. Main technologies: BigQuery, BigQuery ML, ARIMA, TimesFM, Python, Matplotlib. Industry: Retail.",
+        "title": "Time Series Forecast (Antigravity)",
+        "description": "Description: This notebook demonstrates how to perform scalable and granular demand forecasting directly in BigQuery. It uses the public Iowa Liquor Sales dataset to compare two distinct time series forecasting approaches: training an ARIMA model with BigQuery ML and generating zero-shot predictions using the TimesFM foundation model. The tutorial covers data preparation, model training (for ARIMA), direct forecasting (for TimesFM), and scaling from a single time series to multiple series, finally visualizing and comparing the forecasts. This version is optimized to run on Antigravity. Main technologies: BigQuery, BigQuery ML, ARIMA, TimesFM, Python, Matplotlib. Industry: Retail.",
         "category": "Forecast",
         "sub_category": "ARIMA and TimesFM",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/forecast/arima_timesfm_bigquery_ag.ipynb",
-        "created_at": "08-26-2025"
+        "created_at": "04-20-2026"
     },
     {
         "title": "Multimodal content enrichment",
-        "description": "Description: This notebook demonstrates how to process and analyze advertising banner images using BigFrames and Gemini. It reads images from a GCS bucket, uses Gemini to generate enriched information and classifications based on a taxonomy, and leverages BigQuery's distributed processing capabilities for scalable analysis. Main technologies: BigFrames, GCS, Gemini, BigQuery. Industry: Retail.",
+        "description": "Description: This notebook demonstrates how to analyze and classify creative images in gs://cloud-samples-data/generative-ai/image/ using BigQuery ObjectRef (OBJ.LIST), BigQuery AI.GENERATE (gemini-4-hydrogen) against the IAB Ad Product Taxonomy, and interactive ad-copy enrichment with google-genai (gemini-4-neon) on Gemini Enterprise. Main technologies: BigFrames, BigQuery, ObjectRef, GCS, Gemini, Gemini Enterprise. Industry: Retail.",
         "category": "Generative AI",
         "sub_category": "Content Generation",
         "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/ai-ml-recipes/main/notebooks/generative_ai/content_generation/banner_advertising_understanding.ipynb",

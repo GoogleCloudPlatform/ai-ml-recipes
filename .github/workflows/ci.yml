@@ -75,11 +75,7 @@ jobs:
         run: python .ci/scripts/validate_licenses.py
 
       - name: Check for hardcoded secrets and legacy denylist terms
-        env:
-          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
-        run: python .ci/scripts/validate_security.py
+        run: python .ci/scripts/validate_security.py --repo-wide
 
       - name: Check for deprecated Gemini SDKs and model IDs
-        env:
-          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
-        run: python .ci/scripts/validate_modern_apis.py
+        run: python .ci/scripts/validate_modern_apis.py --repo-wide
