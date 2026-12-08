@@ -3,7 +3,7 @@ notebook
 nbformat
 bigquery-jupyter-plugin
 google-cloud-spark-connect>=2.4.0
-pyspark[connect]>=4.0.0
+pyspark[connect]~=4.2.0
 google-cloud-dataproc
 google-cloud-bigquery
 google-cloud-storage
