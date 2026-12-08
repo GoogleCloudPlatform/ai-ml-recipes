@@ -1,15 +1,22 @@
 environmentConfig:
   executionConfig:
-    subnetworkUri: projects/dataproc-workspaces-notebooks/regions/us-central1/subnetworks/subnet
-  peripheralsConfig:
-    metastoreService: projects/dataproc-workspaces-notebooks/locations/us-central1/services/public-metastore-v1
+    subnetworkUri: projects/<YOUR_GCP_PROJECT>/regions/<YOUR_REGION>/subnetworks/<YOUR_SUBNET>
 jupyterSession:
   kernel: PYTHON
-  displayName: Team A
+  displayName: Borderless Lakehouse Iceberg Runtime
 labels:
-  purpose: testing
+  purpose: lakehouse-quickstart
 runtimeConfig:
   properties:
-    spark.jars: gs://spark-lib/bigquery/spark-bigquery-with-dependencies_2.13-0.32.2.jar
-  version: '2.1'
-description: Team A Development Environment
+    spark.sql.extensions: org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions
+    spark.sql.defaultCatalog: lakehouse-public-data
+    spark.sql.catalog.lakehouse-public-data: org.apache.iceberg.spark.SparkCatalog
+    spark.sql.catalog.lakehouse-public-data.type: rest
+    spark.sql.catalog.lakehouse-public-data.uri: https://biglake.googleapis.com/iceberg/v1/restcatalog
+    spark.sql.catalog.lakehouse-public-data.warehouse: gs://lakehouse-public-data
+    spark.sql.catalog.lakehouse-public-data.io-impl: org.apache.iceberg.gcp.gcs.GCSFileIO
+    spark.sql.catalog.lakehouse-public-data.rest.auth.type: org.apache.iceberg.gcp.auth.GoogleAuthManager
+    spark.sql.catalog.lakehouse-public-data.header.X-Iceberg-Access-Delegation: vended-credentials
+    spark.sql.catalog.lakehouse-public-data.header.x-goog-user-project: "<YOUR_GCP_PROJECT>"
+  version: '4.0'
+description: Borderless Lakehouse Iceberg REST Catalog Managed Service for Apache Spark Runtime
